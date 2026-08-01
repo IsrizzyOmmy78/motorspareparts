@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1a1a2e; color: #ffffff; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+        .card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 16px; padding: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #00d4ff; font-size: 24px; margin-bottom: 5px; }
+        .header p { color: #4caf50; font-size: 18px; font-weight: bold; }
+        .section-title { color: #00d4ff; font-size: 16px; font-weight: bold; margin: 25px 0 10px; border-bottom: 1px solid rgba(0, 212, 255, 0.2); padding-bottom: 8px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        .info-row .label { color: #888; }
+        .info-row .value { color: #e0e0e0; font-weight: 500; }
+        .total-box { background: rgba(76, 175, 80, 0.08); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 10px; padding: 16px; margin-top: 20px; text-align: center; }
+        .total-amount { font-size: 18px; font-weight: bold; color: #4caf50; }
+        .note { color: #888; font-size: 13px; margin-top: 20px; text-align: center; line-height: 1.5; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #666; font-size: 12px; }
+        .btn { display: inline-block; background: linear-gradient(135deg, #4caf50, #388e3c); color: #fff; text-decoration: none; padding: 12px 30px; border-radius: 8px; font-weight: 600; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>Motor Spare Parts</h1>
+                <p>Order Delivered!</p>
+            </div>
+
+            <p style="color: #b0b0b0; font-size: 15px;">Hi <strong>{{ user.username }}</strong>,</p>
+            <p style="color: #b0b0b0; font-size: 15px;">Great news! Your order has been successfully delivered. Here are the details:</p>
+
+            <div class="section-title">Order Information</div>
+            <div class="info-row">
+                <span class="label">Order Number</span>
+                <span class="value">{{ order.order_number }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Delivered On</span>
+                <span class="value">{{ delivered_at|date:"M d, Y H:i" }}</span>
+            </div>
+            {% if tracking_number %}
+            <div class="info-row">
+                <span class="label">Tracking Number</span>
+                <span class="value">{{ tracking_number }}</span>
+            </div>
+            {% endif %}
+
+            <div class="section-title">Delivery Address</div>
+            <div class="info-row">
+                <span class="label">Address</span>
+                <span class="value">{{ order.shipping_address }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">City</span>
+                <span class="value">{{ order.shipping_city }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Country</span>
+                <span class="value">{{ order.shipping_country }}</span>
+            </div>
+
+            <div class="section-title">Order Summary</div>
+            {% for item in order.items.all %}
+            <div class="info-row">
+                <span class="label">{{ item.product_name }} x {{ item.quantity }}</span>
+                <span class="value">${{ item.total }}</span>
+            </div>
+            {% endfor %}
+            <div class="total-box">
+                <span class="total-amount">Total Paid: ${{ order.total }}</span>
+            </div>
+
+            <div class="note">
+                We hope you enjoy your purchase! If you have any issues with your order, please don't hesitate to contact us.<br>
+                Thank you for choosing Motor Spare Parts!
+            </div>
+
+            <div class="footer">
+                <p>&copy; Motor Spare Parts Trading System. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

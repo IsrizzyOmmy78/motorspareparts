@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1a1a2e; color: #ffffff; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+        .card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 16px; padding: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #00d4ff; font-size: 24px; margin-bottom: 5px; }
+        .header p { color: #4caf50; font-size: 18px; font-weight: bold; }
+        .section-title { color: #00d4ff; font-size: 16px; font-weight: bold; margin: 25px 0 10px; border-bottom: 1px solid rgba(0, 212, 255, 0.2); padding-bottom: 8px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        .info-row .label { color: #888; }
+        .info-row .value { color: #e0e0e0; font-weight: 500; }
+        .item-row { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .item-name { color: #e0e0e0; font-weight: 600; }
+        .item-detail { color: #888; font-size: 13px; margin-top: 4px; }
+        .total-box { background: rgba(0, 212, 255, 0.08); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 10px; padding: 16px; margin-top: 20px; text-align: right; }
+        .total-amount { font-size: 22px; font-weight: bold; color: #00d4ff; }
+        .note { color: #888; font-size: 13px; margin-top: 20px; text-align: center; line-height: 1.5; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #666; font-size: 12px; }
+        .btn { display: inline-block; background: linear-gradient(135deg, #00d4ff, #0099cc); color: #fff; text-decoration: none; padding: 12px 30px; border-radius: 8px; font-weight: 600; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>Motor Spare Parts</h1>
+                <p>Order Confirmed!</p>
+            </div>
+
+            <p style="color: #b0b0b0; font-size: 15px;">Hi <strong>{{ user.username }}</strong>,</p>
+            <p style="color: #b0b0b0; font-size: 15px;">Thank you for your order. Here are your order details:</p>
+
+            <div class="section-title">Order Information</div>
+            <div class="info-row">
+                <span class="label">Order Number</span>
+                <span class="value">{{ order.order_number }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Date</span>
+                <span class="value">{{ order.created_at|date:"M d, Y H:i" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Status</span>
+                <span class="value">{{ order.get_status_display }}</span>
+            </div>
+
+            <div class="section-title">Items Ordered</div>
+            {% for item in order.items.all %}
+            <div class="item-row">
+                <div class="item-name">{{ item.product_name }}</div>
+                <div class="item-detail">Qty: {{ item.quantity }} &times; ${{ item.product_price }} = ${{ item.total }}</div>
+            </div>
+            {% endfor %}
+
+            <div class="section-title">Order Summary</div>
+            <div class="info-row">
+                <span class="label">Subtotal</span>
+                <span class="value">${{ order.subtotal }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Shipping</span>
+                <span class="value">${{ order.shipping_cost }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Tax</span>
+                <span class="value">${{ order.tax }}</span>
+            </div>
+            <div class="total-box">
+                <span class="total-amount">Total: ${{ order.total }}</span>
+            </div>
+
+            <div class="note">
+                You will receive updates on your order status. If you have any questions, reply to this email or contact us through the website.
+            </div>
+
+            <div class="footer">
+                <p>&copy; Motor Spare Parts Trading System. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

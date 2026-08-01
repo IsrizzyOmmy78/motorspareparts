@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Track Delivery - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Track Delivery</h1>
+                <p class="text-white">Tracking Number: {{ delivery.tracking_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Delivery Status</h4>
+                <div class="progress mb-4">
+                    <div class="progress-bar" role="progressbar" style="width: 25%">25%</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="badge bg-primary rounded-circle mb-2" style="width: 50px; height: 50px; font-size: 24px; padding-top: 10px;">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <p class="text-white small">Pending</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="badge bg-primary rounded-circle mb-2" style="width: 50px; height: 50px; font-size: 24px; padding-top: 10px;">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <p class="text-white small">In Transit</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="badge bg-secondary rounded-circle mb-2" style="width: 50px; height: 50px; font-size: 24px; padding-top: 10px;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <p class="text-white small">Out for Delivery</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="badge bg-secondary rounded-circle mb-2" style="width: 50px; height: 50px; font-size: 24px; padding-top: 10px;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <p class="text-white small">Delivered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Delivery Details</h4>
+                <p class="text-white"><strong>Status:</strong> {{ delivery.get_status_display }}</p>
+                <p class="text-white"><strong>Method:</strong> {{ delivery.get_delivery_method_display }}</p>
+                <p class="text-white"><strong>Address:</strong> {{ delivery.delivery_address }}</p>
+                <p class="text-white"><strong>Recipient:</strong> {{ delivery.recipient_name }}</p>
+                {% if delivery.estimated_delivery_date %}
+                    <p class="text-white"><strong>Estimated:</strong> {{ delivery.estimated_delivery_date|date:"F d, Y" }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Tracking History</h4>
+                {% if tracking_logs %}
+                    <div class="table-responsive">
+                        <table class="table table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Location</th>
+                                    <th>Notes</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in tracking_logs %}
+                                    <tr>
+                                        <td>{{ log.status }}</td>
+                                        <td>{{ log.location|default:'N/A' }}</td>
+                                        <td>{{ log.notes|default:'-' }}</td>
+                                        <td>{{ log.timestamp|date:"F d, Y H:i" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-white">No tracking history available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

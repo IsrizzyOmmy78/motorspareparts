@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Shopping Cart</h1>
+                <p class="text-white">{{ cart.total_items }} items in your cart</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Cart Items -->
+        <div class="col-md-8 mb-4">
+            <div class="glassmorphism-card">
+                {% if cart_items %}
+                    <div class="table-responsive">
+                        <table class="table table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if item.product.images.first %}
+                                                    <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}" class="rounded me-3" style="width: 80px; height: 60px; object-fit: cover;" loading="lazy">
+                                                {% else %}
+                                                    <img src="https://via.placeholder.com/80x60?text=No+Image" alt="{{ item.product.name }}" class="rounded me-3">
+                                                {% endif %}
+                                                <div>
+                                                    <h6 class="mb-0">{{ item.product.name|truncatechars:30 }}</h6>
+                                                    <small class="text-muted">{{ item.product.seller.business_name }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                         <td>Tsh{{ item.product.price }}</td>
+                                        <td>
+                                            <form action="{% url 'update_cart' item.id %}" method="POST" class="d-flex">
+                                                {% csrf_token %}
+                                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.quantity }}" class="form-control form-control-sm" style="width: 70px;">
+                                                <button type="submit" class="btn btn-sm btn-primary ms-2">Update</button>
+                                            </form>
+                                        </td>
+                                         <td>Tsh{{ item.total_price }}</td>
+                                        <td>
+                                            <form action="{% url 'remove_from_cart' item.id %}" method="POST">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-cart fa-4x text-white mb-3"></i>
+                        <h4 class="text-white">Your cart is empty</h4>
+                        <p class="text-white mb-4">Add some products to get started</p>
+                        <a href="{% url 'catalog' %}" class="btn btn-primary">Browse Catalog</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Order Summary</h4>
+                {% if cart_items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white">Subtotal</span>
+                        <span class="text-white">Tsh{{ subtotal }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white">Shipping</span>
+                        <span class="text-white">Tsh{{ shipping }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white">Tax (18%)</span>
+                        <span class="text-white">Tsh{{ tax }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-white fw-bold">Total</span>
+                        <span class="text-white fw-bold">Tsh{{ total }}</span>
+                    </div>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100 mb-2">Proceed to Checkout</a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-glass w-100 mb-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Home
+                    </a>
+                    <a href="{% url 'catalog' %}" class="btn btn-outline-light w-100">Continue Shopping</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

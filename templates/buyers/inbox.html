@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}My Messages - Motor Spare Parts{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white"><i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>My Messages</h1>
+                <p class="text-white mb-0">
+                    {% if unread_replies > 0 %}
+                        <span class="badge bg-danger">{{ unread_replies }} new repl{{ unread_replies|pluralize:"y,ies" }}</span>
+                    {% else %}
+                            All caught up
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% if sent_messages %}
+        {% for msg in sent_messages %}
+            <a href="{% url 'buyer_message_detail' msg.id %}" class="text-decoration-none">
+                <div class="glassmorphism-card mb-3" style="border-left: 4px solid {% if msg.reply %}#00ff88{% elif msg.status == 'pending' %}#ffc107{% else %}#00d4ff{% endif %}; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="text-white mb-1">{{ msg.subject }}</h6>
+                            <p class="text-white-50 small mb-1">{{ msg.message|truncatechars:80 }}</p>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-white-50">{{ msg.created_at|date:"M d, Y" }}</small>
+                            <div class="mt-1">
+                                {% if msg.reply %}
+                                    <span class="badge bg-success"><i class="fas fa-reply me-1"></i>Replied</span>
+                                {% elif msg.status == 'in_progress' %}
+                                    <span class="badge bg-info">In Progress</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    {% else %}
+        <div class="glassmorphism-card text-center py-5">
+            <i class="fas fa-envelope-open fa-4x mb-3" style="color: #00d4ff;"></i>
+            <h4 class="text-white mb-3">No messages yet</h4>
+            <p class="text-white mb-4">Send us a message from the contact page and we'll get back to you here.</p>
+            <a href="{% url 'contact' %}" class="btn btn-glass">
+                <i class="fas fa-paper-plane me-2"></i>Send a Message
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

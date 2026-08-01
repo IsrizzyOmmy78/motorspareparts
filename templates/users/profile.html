@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">My Profile</h1>
+                <p class="text-white">Manage your account settings</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Profile Information</h4>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Email</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Phone Number</label>
+                            {{ form.phone_number }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Address</label>
+                            {{ form.address }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">City</label>
+                            {{ form.city }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Country</label>
+                            {{ form.country }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Postal Code</label>
+                            {{ form.postal_code }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Profile Image</label>
+                            {{ form.profile_image }}
+                        </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-glass ms-2">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glassmorphism-card text-center">
+                {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="Profile" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                {% else %}
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                        <i class="fas fa-user fa-4x text-white"></i>
+                    </div>
+                {% endif %}
+                <h4 class="text-white">{{ user.get_full_name|default:user.username }}</h4>
+                <p class="text-white">{{ user.email }}</p>
+                <span class="badge bg-info">{{ user.get_role_display }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

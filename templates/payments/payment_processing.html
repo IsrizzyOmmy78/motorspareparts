@@ -1,0 +1,533 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Processing Payment - Motor Spare Parts{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --processing-primary: #00d4ff;
+        --processing-glow: rgba(0, 212, 255, 0.3);
+        --processing-success: #00ff88;
+        --processing-danger: #ff3366;
+    }
+
+    .processing-wrapper {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+    }
+
+    .processing-card {
+        background: rgba(10, 10, 30, 0.85);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(0, 212, 255, 0.15);
+        border-radius: 24px;
+        box-shadow: 0 0 60px rgba(0, 212, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.04);
+        padding: 3rem 2.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .processing-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 30% 20%, rgba(0, 212, 255, 0.03) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .status-ring {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        position: relative;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .status-ring svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .status-ring .bg-circle {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.05);
+        stroke-width: 3;
+    }
+
+    .status-ring .progress-circle {
+        fill: none;
+        stroke: var(--processing-primary);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 377;
+        stroke-dashoffset: 377;
+        transform: rotate(-90deg);
+        transform-origin: center;
+        animation: fill-ring 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 8px var(--processing-glow));
+    }
+
+    @keyframes fill-ring {
+        0% { stroke-dashoffset: 377; }
+        50% { stroke-dashoffset: 94.25; }
+        100% { stroke-dashoffset: 377; }
+    }
+
+    .status-ring .icon-wrap {
+        font-size: 3rem;
+        color: var(--processing-primary);
+        animation: pulse-glow 2s ease-in-out infinite;
+        z-index: 2;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 6px var(--processing-glow)); }
+        50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 20px var(--processing-glow)); }
+    }
+
+    .status-ring.success .progress-circle {
+        stroke: var(--processing-success);
+        stroke-dashoffset: 0;
+        animation: none;
+        filter: drop-shadow(0 0 12px rgba(0, 255, 136, 0.4));
+    }
+    .status-ring.success .icon-wrap { color: var(--processing-success); animation: none; }
+    .status-ring.failed .progress-circle {
+        stroke: var(--processing-danger);
+        stroke-dashoffset: 94.25;
+        animation: none;
+        filter: drop-shadow(0 0 12px rgba(255, 51, 102, 0.4));
+    }
+    .status-ring.failed .icon-wrap { color: var(--processing-danger); animation: none; }
+
+    .amount-display {
+        font-size: 2.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #fff, var(--processing-primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s ease-in-out infinite;
+        background-size: 200% 200%;
+    }
+
+    @keyframes shimmer {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .steps-container {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .step-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0.35;
+        transition: all 0.5s ease;
+        min-width: 90px;
+    }
+
+    .step-item.active { opacity: 1; }
+    .step-item.done { opacity: 0.6; }
+    .step-item.done .step-icon { color: var(--processing-success); }
+
+    .step-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        border: 2px solid currentColor;
+        color: var(--processing-primary);
+        transition: all 0.5s ease;
+    }
+
+    .step-item.active .step-icon {
+        box-shadow: 0 0 20px var(--processing-glow);
+        animation: step-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes step-pulse {
+        0%, 100% { box-shadow: 0 0 10px var(--processing-glow); }
+        50% { box-shadow: 0 0 25px var(--processing-glow); }
+    }
+
+    .step-item.done .step-icon { border-color: var(--processing-success); color: var(--processing-success); box-shadow: 0 0 12px rgba(0,255,136,0.3); }
+
+    .step-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255,255,255,0.6);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .phone-prompt {
+        background: rgba(0, 212, 255, 0.06);
+        border: 1px solid rgba(0, 212, 255, 0.12);
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+        margin: 1.5rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .phone-prompt .phone-number {
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: #fff;
+        font-family: 'Courier New', monospace;
+    }
+
+    .phone-prompt .phone-hint {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.4);
+    }
+
+    .status-badge-processing {
+        display: inline-block;
+        padding: 0.35rem 1.2rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        background: rgba(0, 212, 255, 0.12);
+        color: var(--processing-primary);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .status-badge-processing.processing {
+        background: rgba(0, 212, 255, 0.12);
+        color: var(--processing-primary);
+        border-color: rgba(0, 212, 255, 0.2);
+    }
+    .status-badge-processing.completed {
+        background: rgba(0, 255, 136, 0.12);
+        color: var(--processing-success);
+        border-color: rgba(0, 255, 136, 0.2);
+    }
+    .status-badge-processing.failed {
+        background: rgba(255, 51, 102, 0.12);
+        color: var(--processing-danger);
+        border-color: rgba(255, 51, 102, 0.2);
+    }
+
+    .progress-bar-flat {
+        height: 3px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 1.5rem;
+    }
+
+    .progress-bar-flat .fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--processing-primary), var(--processing-success));
+        border-radius: 4px;
+        transition: width 0.8s ease;
+        box-shadow: 0 0 12px var(--processing-glow);
+    }
+
+    .dots-loader {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .dots-loader span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--processing-primary);
+        animation: dot-bounce 1.4s ease-in-out infinite both;
+    }
+
+    .dots-loader span:nth-child(1) { animation-delay: -0.32s; }
+    .dots-loader span:nth-child(2) { animation-delay: -0.16s; }
+    .dots-loader span:nth-child(3) { animation-delay: 0s; }
+
+    @keyframes dot-bounce {
+        0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+        40% { transform: scale(1); opacity: 1; }
+    }
+
+    .processing-summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        font-size: 0.9rem;
+    }
+
+    .processing-summary-item:last-child { border-bottom: none; }
+
+    .glow-line {
+        width: 40px;
+        height: 2px;
+        background: var(--processing-primary);
+        border-radius: 2px;
+        margin: 0.5rem auto 1rem;
+        box-shadow: 0 0 12px var(--processing-glow);
+    }
+
+    @media (max-width: 768px) {
+        .processing-card { padding: 2rem 1.5rem; }
+        .amount-display { font-size: 2rem; }
+        .steps-container { gap: 1rem; }
+        .step-item { min-width: 70px; }
+        .step-label { font-size: 0.65rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container processing-wrapper">
+    <div class="row justify-content-center w-100">
+        <div class="col-lg-8 col-xl-7">
+            <div class="processing-card text-center" id="processingCard">
+
+                <!-- Status Ring -->
+                <div class="status-ring" id="statusRing">
+                    <svg viewBox="0 0 130 130">
+                        <circle class="bg-circle" cx="65" cy="65" r="60"/>
+                        <circle class="progress-circle" id="progressCircle" cx="65" cy="65" r="60"/>
+                    </svg>
+                    <div class="icon-wrap" id="statusIcon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="status-badge-processing processing mb-2" id="statusBadge">
+                    <span class="dots-loader" id="dotsLoader">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span id="statusText">Processing</span>
+                </div>
+
+                <!-- Amount -->
+                <div class="amount-display mb-1">Tsh {{ order.total }}</div>
+                <p class="text-white-50 small mb-3">Order #{{ order.order_number }}</p>
+
+                <div class="glow-line"></div>
+
+                <!-- Steps -->
+                <div class="steps-container" id="stepsContainer">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                        <span class="step-label">Initiating</span>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <span class="step-label">Check Phone</span>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-icon"><i class="fas fa-cog"></i></div>
+                        <span class="step-label">Confirming</span>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-icon"><i class="fas fa-check"></i></div>
+                        <span class="step-label">Complete</span>
+                    </div>
+                </div>
+
+                <!-- Phone Prompt -->
+                <div class="phone-prompt" id="phonePrompt">
+                    <i class="fas fa-mobile-alt" style="font-size:1.8rem;color:var(--processing-primary);opacity:0.7;"></i>
+                    <div>
+                        <div class="phone-number">{{ payment.phone_number|default:user.phone_number|default:"-" }}</div>
+                        <div class="phone-hint">Check your phone for the payment prompt</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar-flat">
+                    <div class="fill" id="progressFill"></div>
+                </div>
+
+                <!-- Order Summary Mini -->
+                <div class="row mt-4 text-start">
+                    <div class="col-md-6">
+                        <div class="processing-summary-item">
+                            <span class="text-white-50">Items</span>
+                            <span class="text-white">{{ order.items.count }}</span>
+                        </div>
+                        <div class="processing-summary-item">
+                            <span class="text-white-50">Method</span>
+                            <span class="text-white">{{ payment.get_payment_method_display }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="processing-summary-item">
+                            <span class="text-white-50">Subtotal</span>
+                            <span class="text-white">Tsh {{ order.subtotal }}</span>
+                        </div>
+                        <div class="processing-summary-item">
+                            <span class="text-white-50">Shipping</span>
+                            <span class="text-white">Tsh {{ order.shipping_cost }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (hidden initially, shown on completion/failure) -->
+                <div class="d-flex gap-2 justify-content-center mt-4" id="actionButtons" style="display:none !important;">
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-eye me-2"></i>View Order
+                    </a>
+                    <a href="{% url 'my_orders' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-list me-2"></i>My Orders
+                    </a>
+                    <a href="{% url 'process_payment' order.id %}" class="btn btn-primary btn-lg px-4" id="retryBtn" style="display:none;">
+                        <i class="fas fa-redo me-2"></i>Try Again
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const ORDER_ID = {{ order.id }};
+    const POLL_URL = "{% url 'check_payment_status_json' order.id %}";
+    const STATUS_URL = "{% url 'payment_status' order.id %}";
+    const POLL_INTERVAL = 3000;
+    const MAX_POLLS = 60;
+
+    const els = {
+        ring: document.getElementById('statusRing'),
+        icon: document.getElementById('statusIcon'),
+        badge: document.getElementById('statusBadge'),
+        statusText: document.getElementById('statusText'),
+        dots: document.getElementById('dotsLoader'),
+        progressFill: document.getElementById('progressFill'),
+        steps: document.querySelectorAll('.step-item'),
+        phonePrompt: document.getElementById('phonePrompt'),
+        actionButtons: document.getElementById('actionButtons'),
+        retryBtn: document.getElementById('retryBtn'),
+        progressCircle: document.getElementById('progressCircle'),
+    };
+
+    let stepIndex = 1;
+    let pollCount = 0;
+    let completed = false;
+
+    function advanceStep(step) {
+        stepIndex = Math.max(step, stepIndex);
+        els.steps.forEach((el, i) => {
+            const idx = i + 1;
+            el.classList.remove('active', 'done');
+            if (idx < stepIndex) el.classList.add('done');
+            else if (idx === stepIndex) el.classList.add('active');
+        });
+    }
+
+    function setProgress(pct) {
+        els.progressFill.style.width = Math.min(pct, 100) + '%';
+    }
+
+    function markComplete(status) {
+        if (completed) return;
+        completed = true;
+
+        els.dots.style.display = 'none';
+        els.badge.className = 'status-badge-processing ' + status;
+        els.actionButtons.style.display = 'flex';
+        els.retryBtn.style.display = status === 'failed' ? 'inline-block' : 'none';
+        els.ring.className = 'status-ring ' + (status === 'completed' ? 'success' : 'failed');
+
+        if (status === 'completed') {
+            els.statusText.textContent = 'Payment Successful';
+            els.icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            setProgress(100);
+            advanceStep(4);
+            els.progressCircle.style.animation = 'none';
+            els.progressCircle.style.strokeDashoffset = '0';
+
+            setTimeout(function() {
+                window.location.href = STATUS_URL;
+            }, 2500);
+        } else {
+            els.statusText.textContent = 'Payment Failed';
+            els.icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+            setProgress(75);
+            els.progressCircle.style.animation = 'none';
+            els.progressCircle.style.strokeDashoffset = '94.25';
+        }
+    }
+
+    function poll() {
+        if (completed) return;
+        pollCount++;
+
+        fetch(POLL_URL)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                var s = data.status;
+
+                if (s === 'completed') {
+                    advanceStep(4);
+                    markComplete('completed');
+                    return;
+                }
+
+                if (s === 'failed' || s === 'cancelled' || s === 'expired') {
+                    markComplete('failed');
+                    return;
+                }
+
+                if (s === 'processing') {
+                    advanceStep(3);
+                } else if (pollCount > 2) {
+                    advanceStep(2);
+                }
+
+                var progress = Math.min((pollCount / 15) * 100, 60);
+                setProgress(progress);
+
+                if (pollCount < MAX_POLLS) {
+                    setTimeout(poll, POLL_INTERVAL);
+                } else {
+                    els.statusText.textContent = 'Taking longer than expected';
+                }
+            })
+            .catch(function() {
+                if (pollCount < MAX_POLLS) {
+                    setTimeout(poll, POLL_INTERVAL);
+                }
+            });
+    }
+
+    setTimeout(poll, 1500);
+})();
+</script>
+{% endblock %}

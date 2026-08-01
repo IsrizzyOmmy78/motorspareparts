@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="text-white">My Orders</h1>
+                        <p class="text-white">{{ orders.count }} orders</p>
+                    </div>
+                    <a href="{% url 'home' %}" class="btn btn-outline-glass">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                    <tr>
+                                        <td>{{ order.order_number }}</td>
+                                        <td>{{ order.created_at|date:"F d, Y" }}</td>
+                                         <td>Tsh{{ order.total }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ order.status|default:'primary' }}">
+                                                {{ order.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'order_detail' order.id %}" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-box fa-4x text-white mb-3"></i>
+                        <h4 class="text-white">No orders yet</h4>
+                        <p class="text-white mb-4">Start shopping to see your orders here</p>
+                        <a href="{% url 'catalog' %}" class="btn btn-primary">Browse Catalog</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .accordion-button {
+        background: rgba(30, 30, 60, 0.8) !important;
+        color: #e0e0e0 !important;
+    }
+    .accordion-button:not(.collapsed) {
+        background: rgba(0, 212, 255, 0.2) !important;
+        color: #00d4ff !important;
+    }
+    .accordion-body {
+        background: rgba(30, 30, 60, 0.6) !important;
+        color: #e0e0e0 !important;
+    }
+    .accordion-item {
+        background: transparent;
+        border: 1px solid rgba(100, 200, 255, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Contact Us</h1>
+                <p class="text-white">Get in touch with us for any questions or support</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4"><i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>Send us a Message</h4>
+                {% if seller %}
+                    <div class="alert alert-info mb-3">
+                        <i class="fas fa-store me-2"></i>Messaging: <strong>{{ seller.business_name }}</strong> (and Admin)
+                    </div>
+                {% endif %}
+                <form method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    {% if seller %}
+                        <input type="hidden" name="seller_id" value="{{ seller.id }}">
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="text-white">Name</label>
+                        <input type="text" name="name" class="form-control glassmorphism-input" placeholder="Your name" 
+                            value="{% if user.is_authenticated %}{{ user.get_full_name|default:user.username }}{% endif %}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Email</label>
+                        <input type="email" name="email" class="form-control glassmorphism-input" placeholder="Your email"
+                            value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Subject</label>
+                        <input type="text" name="subject" class="form-control glassmorphism-input" placeholder="Subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Message</label>
+                        <textarea name="message" class="form-control glassmorphism-input" rows="5" placeholder="Your message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-glass w-100">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4"><i class="fas fa-info-circle me-2" style="color: #00d4ff;"></i>Contact Information</h4>
+                <div class="mb-3">
+                    <i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">Dar es Salaam Institute of Technology, Tanzania</span>
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-phone me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">+255 625 293 720</span>
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-mobile-alt me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">+255 687 816 438</span>
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">motorspareparts@gmail.com</span>
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-clock me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">Mon - Fri: 8:00 AM - 6:00 PM</span>
+                </div>
+                <div class="mb-4">
+                    <i class="fas fa-clock me-2" style="color: #00d4ff;"></i>
+                    <span class="text-white">Sat: 9:00 AM - 2:00 PM</span>
+                </div>
+                <h5 class="text-white mb-3">Follow Us</h5>
+                <div>
+                    <a href="https://www.instagram.com/gee.jry" target="_blank" class="btn btn-glass me-2"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="https://wa.me/255625293720" target="_blank" class="btn btn-glass"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Embedded Map -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4"><i class="fas fa-map-marked-alt me-2" style="color: #00d4ff;"></i>Our Location</h4>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=39.1,-6.9,39.3,-6.7&layer=mapnik&marker=-6.7924,39.2083" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4"><i class="fas fa-question-circle me-2" style="color: #00d4ff;"></i>Frequently Asked Questions</h4>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                How do I place an order?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Browse our catalog, add products to your cart, and proceed to checkout. Fill in your shipping information and select your preferred payment method. You'll receive an order confirmation via email.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We accept M-Pesa, Airtel Money, Tigo Pesa, CRDB Bank, NMB Bank, and Cash on Delivery. All transactions are secure and encrypted.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                How long does delivery take?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Delivery time depends on the method selected: Motorcycle (1-2 hours), Car (2-4 hours), or Express (30-60 minutes). Delivery is available 7:00 AM - 9:00 PM.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Can I return or exchange parts?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we offer free returns within 7 days of delivery. The part must be unused and in its original packaging. Contact our support team to initiate a return.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                Are the parts genuine?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, all parts listed on our platform are from verified sellers and are guaranteed to be genuine. We regularly audit sellers to ensure quality standards.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                How do I track my order?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can track your order using the tracking number sent to your email. Visit our Delivery page and enter your tracking number to see real-time status updates.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-2">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                Do you offer warranty on parts?
+                            </button>
+                        </h2>
+                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Warranty terms vary by seller and part type. Most parts come with a 30-day warranty. Check the product description for specific warranty information before purchasing.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                How can I become a seller?
+                            </button>
+                        </h2>
+                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To become a seller, register on our platform and select "Seller" as your role. Complete your seller profile with business information and start listing your products. Our team will verify your account within 24-48 hours.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

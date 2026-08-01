@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - Admin Panel{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-sidebar {
+        background: rgba(20, 20, 40, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100vh;
+        position: sticky;
+        top: 20px;
+    }
+    .admin-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    .admin-sidebar .nav-link:hover,
+    .admin-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+        transform: translateX(5px);
+    }
+    .admin-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    .notification-dot {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        width: 10px;
+        height: 10px;
+        background: #ff4444;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    .notification-badge {
+        background: #ff4444;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 7px;
+        font-size: 0.7rem;
+        margin-left: auto;
+    }
+    .admin-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+    }
+    .inquiry-card {
+        background: rgba(30, 30, 60, 0.8);
+        border-radius: 12px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        padding: 15px 20px;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+    }
+    .inquiry-card:hover {
+        border-color: rgba(0, 212, 255, 0.5);
+        transform: translateX(5px);
+    }
+    .inquiry-card.unread {
+        border-left: 4px solid #ff4444;
+        background: rgba(0, 212, 255, 0.08);
+    }
+    .inquiry-card.read {
+        border-left: 4px solid #00d4ff;
+    }
+    .inquiry-card.replied {
+        border-left: 4px solid #00ff88;
+    }
+    @media (max-width: 768px) {
+        .admin-sidebar { margin-bottom: 20px; height: auto; position: relative; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user-shield fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Admin Panel</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_sellers' %}">
+                        <i class="fas fa-store"></i> Manage Sellers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_buyers' %}">
+                        <i class="fas fa-users"></i> Manage Buyers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_payments' %}">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                    <a class="nav-link active" href="{% url 'manage_inquiries' %}" style="position: relative;">
+                        <i class="fas fa-envelope"></i> Messages
+                        {% if unread_count > 0 %}
+                            <span class="notification-badge">{{ unread_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_reports' %}">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_settings' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="col-md-9">
+            <div class="admin-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-white mb-2"><i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>Messages</h2>
+                        <p class="text-white mb-0">
+                            {% if unread_count > 0 %}
+                                <span class="badge bg-danger">{{ unread_count }} unread</span>
+                            {% else %}
+                                All messages read
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <form method="GET" class="d-flex gap-2">
+                            <select class="form-select glassmorphism-input" name="status" onchange="this.form.submit()">
+                                <option value="">All Status</option>
+                                <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="in_progress" {% if status_filter == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                <option value="resolved" {% if status_filter == 'resolved' %}selected{% endif %}>Resolved</option>
+                            </select>
+                            <select class="form-select glassmorphism-input" name="type" onchange="this.form.submit()">
+                                <option value="">All Types</option>
+                                <option value="admin" {% if type_filter == 'admin' %}selected{% endif %}>To Admin</option>
+                                <option value="seller" {% if type_filter == 'seller' %}selected{% endif %}>To Seller</option>
+                            </select>
+                            {% if status_filter or type_filter %}
+                            <a href="{% url 'manage_inquiries' %}" class="btn btn-glass">
+                                <i class="fas fa-times"></i>
+                            </a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Messages List -->
+                {% if inquiries %}
+                    {% for inquiry in inquiries %}
+                        <a href="{% url 'admin_inquiry_detail' inquiry.id %}" class="text-decoration-none">
+                            <div class="inquiry-card {% if inquiry.reply %}replied{% elif not inquiry.is_read %}unread{% else %}read{% endif %}">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center mb-1">
+                                            <strong class="text-white me-2">{{ inquiry.name }}</strong>
+                                            <span class="badge {% if inquiry.recipient_type == 'admin' %}bg-primary{% else %}bg-info{% endif %} me-2" style="font-size: 0.65rem;">
+                                                {{ inquiry.recipient_type|upper }}
+                                            </span>
+                                            {% if not inquiry.is_read %}
+                                                <span class="badge bg-danger" style="font-size: 0.6rem;">NEW</span>
+                                            {% endif %}
+                                            {% if inquiry.reply %}
+                                                <span class="badge bg-success" style="font-size: 0.6rem;">REPLIED</span>
+                                            {% endif %}
+                                        </div>
+                                        <h6 class="text-white mb-1">{{ inquiry.subject }}</h6>
+                                        <p class="text-white-50 small mb-1">{{ inquiry.message|truncatechars:100 }}</p>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-white-50">{{ inquiry.created_at|date:"M d, Y H:i" }}</small>
+                                        <div class="mt-1">
+                                            <span class="badge {% if inquiry.status == 'resolved' %}bg-success{% elif inquiry.status == 'in_progress' %}bg-info{% else %}bg-warning{% endif %}">
+                                                {{ inquiry.get_status_display }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-envelope-open fa-4x mb-3" style="color: #00d4ff;"></i>
+                        <h4 class="text-white mb-3">No messages found</h4>
+                        <p class="text-white mb-4">Messages from buyers will appear here</p>
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-glass">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

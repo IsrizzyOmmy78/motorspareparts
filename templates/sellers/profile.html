@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Profile - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-sidebar {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100%;
+    }
+    
+    .dashboard-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+    }
+    
+    .dashboard-sidebar .nav-link i {
+        margin-right: 10px;
+        width: 20px;
+    }
+    
+    .dashboard-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-sidebar">
+                <div class="text-center mb-4">
+                    {% if seller.user.profile_image %}
+                        <img src="{{ seller.user.profile_image.url }}" alt="{{ seller.business_name }}" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px;">
+                            <i class="fas fa-store fa-2x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <h5 class="text-white">{{ seller.business_name }}</h5>
+                    <p class="text-white small">{{ seller.user.email }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'seller_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'add_product' %}">
+                        <i class="fas fa-plus"></i> Add Product
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_inbox' %}" style="position: relative;">
+                        <i class="fas fa-envelope"></i> Messages
+                        {% if seller_unread_messages > 0 %}
+                            <span style="background: #ff4444; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.7rem; margin-left: auto;">{{ seller_unread_messages }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="nav-link active" href="{% url 'seller_profile' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="col-md-9">
+            <div class="dashboard-content">
+                <h2 class="text-white mb-2"><i class="fas fa-cog me-2" style="color: #00d4ff;"></i>Profile Settings</h2>
+                <p class="text-white mb-4">Update your shop details and account information</p>
+                
+                <form method="POST" enctype="multipart/form-data" id="profileForm">
+                    {% csrf_token %}
+                    <div class="row">
+                        <!-- Business Information -->
+                        <div class="col-12 mb-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-building me-2" style="color: #00d4ff;"></i>Business Information</h4>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Business Name *</label>
+                            {{ form.business_name }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Business Description</label>
+                            {{ form.business_description }}
+                        </div>
+                        
+                        <!-- Address Information -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>Address Information</h4>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Shop Address *</label>
+                            {{ form.shop_address }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">City *</label>
+                            {{ form.shop_city }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Country *</label>
+                            {{ form.shop_country }}
+                        </div>
+                        {{ form.latitude }}
+                        {{ form.longitude }}
+
+                        <!-- GPS Location Picker -->
+                        <div class="col-12 mb-3 mt-3">
+                            <label class="text-white mb-2"><i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>Shop Location on Map</label>
+                            <p class="text-white-50 small mb-2">Click the button to detect your location, or drag the pin on the map to update your shop position.</p>
+                            <button type="button" class="btn btn-sm mb-2" style="background: #00d4ff; color: #000;" onclick="detectLocation()">
+                                <i class="fas fa-crosshairs me-1"></i>Detect My Location
+                            </button>
+                            <span id="locationStatus" class="text-white-50 small ms-2"></span>
+                            <div id="map" style="height: 250px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);"></div>
+                            <div id="coordsDisplay" class="text-white-50 small mt-2" style="display:none;">
+                                <i class="fas fa-check-circle me-1" style="color: #00ff88;"></i>
+                                Lat: <span id="latDisplay">-</span>, Lng: <span id="lngDisplay">-</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Profile Picture -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-user me-2" style="color: #00d4ff;"></i>Profile Picture</h4>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Upload Profile Picture</label>
+                            <input type="file" name="profile_image" class="form-control glassmorphism-input" accept="image/*">
+                        </div>
+                        
+                        <div class="col-md-12 mt-4">
+                            <button type="submit" class="btn btn-glass me-2">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-glass me-2">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                            <a href="{% url 'seller_dashboard' %}" class="btn btn-glass" style="background: rgba(220, 53, 69, 0.8);">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map, marker;
+var defaultLat = -6.7924;
+var defaultLng = 39.2083;
+
+function initMap(lat, lng) {
+    if (map) { map.remove(); }
+    map = L.map('map').setView([lat, lng], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    marker = L.marker([lat, lng], {draggable: true}).addTo(map);
+    setCoords(lat, lng);
+    marker.on('dragend', function(e) {
+        var pos = e.target.getLatLng();
+        setCoords(pos.lat, pos.lng);
+    });
+    map.on('click', function(e) {
+        marker.setLatLng(e.latlng);
+        setCoords(e.latlng.lat, e.latlng.lng);
+    });
+}
+
+function setCoords(lat, lng) {
+    document.getElementById('id_latitude').value = lat.toFixed(6);
+    document.getElementById('id_longitude').value = lng.toFixed(6);
+    document.getElementById('latDisplay').textContent = lat.toFixed(6);
+    document.getElementById('lngDisplay').textContent = lng.toFixed(6);
+    document.getElementById('coordsDisplay').style.display = 'block';
+}
+
+function detectLocation() {
+    var status = document.getElementById('locationStatus');
+    if (!navigator.geolocation) {
+        status.textContent = 'Geolocation not supported';
+        return;
+    }
+    status.textContent = 'Detecting...';
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        initMap(lat, lng);
+        status.textContent = 'Location detected!';
+    }, function(err) {
+        status.textContent = 'Location denied. Please drag the pin on the map.';
+        initMap(defaultLat, defaultLng);
+    });
+}
+
+var lat = document.getElementById('id_latitude').value;
+var lng = document.getElementById('id_longitude').value;
+if (lat && lng && !isNaN(parseFloat(lat)) && !isNaN(parseFloat(lng))) {
+    initMap(parseFloat(lat), parseFloat(lng));
+} else {
+    initMap(defaultLat, defaultLng);
+}
+
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    const businessName = document.querySelector('input[name="business_name"]').value;
+    const shopAddress = document.querySelector('textarea[name="shop_address"]').value;
+    const city = document.querySelector('input[name="shop_city"]').value;
+    const country = document.querySelector('input[name="shop_country"]').value;
+
+    if (!businessName || !shopAddress || !city || !country) {
+        e.preventDefault();
+        alert('Please fill in all required fields');
+        return;
+    }
+});
+</script>
+{% endblock %}

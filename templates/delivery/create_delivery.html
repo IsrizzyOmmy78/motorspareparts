@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Delivery - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Create Delivery</h1>
+                <p class="text-white">Order {{ order.order_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Delivery Details</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Delivery Method *</label>
+                            {{ form.delivery_method }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Recipient Name *</label>
+                            {{ form.recipient_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Recipient Phone *</label>
+                            {{ form.recipient_phone }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Delivery Address *</label>
+                            {{ form.delivery_address }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">City *</label>
+                            {{ form.delivery_city }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Country *</label>
+                            {{ form.delivery_country }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Postal Code *</label>
+                            {{ form.delivery_postal_code }}
+                        </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Create Delivery</button>
+                            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-light">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

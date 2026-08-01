@@ -1,0 +1,290 @@
+Watching for file changes with StatReloader
+[30/Jul/2026 08:09:04] "GET / HTTP/1.1" 200 11450
+[30/Jul/2026 08:09:05] "GET /static/css/style.css?v=2 HTTP/1.1" 200 20038
+[30/Jul/2026 08:09:05] "GET /static/js/main.js HTTP/1.1" 200 13284
+[30/Jul/2026 08:09:20] "GET / HTTP/1.1" 200 11450
+[30/Jul/2026 08:09:20] "GET /static/css/style.css?v=2 HTTP/1.1" 200 20038
+[30/Jul/2026 08:09:20] "GET /static/js/main.js HTTP/1.1" 304 0
+[30/Jul/2026 08:09:29] "GET /users/login/ HTTP/1.1" 200 11352
+Not Found: /favicon.ico
+[30/Jul/2026 08:09:33] "GET /favicon.ico HTTP/1.1" 404 9521
+[30/Jul/2026 08:09:47] "POST /users/login/ HTTP/1.1" 200 11717
+[30/Jul/2026 08:09:53] "GET /users/admin/login/ HTTP/1.1" 200 10119
+[30/Jul/2026 08:10:00] "POST /users/admin/login/ HTTP/1.1" 200 10484
+[30/Jul/2026 08:10:17] "POST /users/admin/login/ HTTP/1.1" 200 10484
+[30/Jul/2026 08:10:23] "GET /users/login/ HTTP/1.1" 200 11352
+[30/Jul/2026 08:10:26] "GET /users/admin/login/ HTTP/1.1" 200 10119
+[30/Jul/2026 08:10:36] "POST /users/admin/login/ HTTP/1.1" 200 10484
+[30/Jul/2026 08:10:45] "GET /users/login/ HTTP/1.1" 200 11352
+[30/Jul/2026 08:10:51] "GET /users/forgot-password/ HTTP/1.1" 200 8168
+[30/Jul/2026 08:10:57] "POST /users/forgot-password/ HTTP/1.1" 302 0
+[30/Jul/2026 08:10:57] "GET /users/login/ HTTP/1.1" 200 11763
+[30/Jul/2026 08:11:10] "GET /users/forgot-password/ HTTP/1.1" 200 8168
+[30/Jul/2026 08:11:15] "POST /users/forgot-password/ HTTP/1.1" 302 0
+[30/Jul/2026 08:11:15] "GET /users/login/ HTTP/1.1" 200 11763
+[30/Jul/2026 08:12:49] "GET / HTTP/1.1" 200 11450
+[30/Jul/2026 08:12:53] "GET /catalog/ HTTP/1.1" 200 10035
+[30/Jul/2026 08:17:47] "GET /users/admin/login/ HTTP/1.1" 200 10119
+[30/Jul/2026 08:17:54] "POST /users/admin/login/ HTTP/1.1" 200 10484
+[30/Jul/2026 08:18:23] "POST /users/admin/login/ HTTP/1.1" 200 10484
+[30/Jul/2026 08:18:41] "POST /users/admin/login/ HTTP/1.1" 302 0
+[30/Jul/2026 08:18:41] "GET /adminpanel/dashboard/ HTTP/1.1" 200 31134
+[30/Jul/2026 08:18:45] "GET /adminpanel/sellers/ HTTP/1.1" 200 16396
+[30/Jul/2026 08:18:55] "GET /adminpanel/buyers/ HTTP/1.1" 200 14504
+[30/Jul/2026 08:19:00] "GET /adminpanel/products/ HTTP/1.1" 200 31001
+[30/Jul/2026 08:19:11] "GET /adminpanel/inventory/ HTTP/1.1" 200 15926
+[30/Jul/2026 08:19:16] "GET /adminpanel/orders/ HTTP/1.1" 200 12976
+[30/Jul/2026 08:19:19] "GET /adminpanel/inquiries/ HTTP/1.1" 200 13336
+[30/Jul/2026 08:19:23] "GET /users/logout/ HTTP/1.1" 302 0
+[30/Jul/2026 08:19:24] "GET / HTTP/1.1" 200 14658
+[30/Jul/2026 08:19:38] "GET / HTTP/1.1" 200 14296
+[30/Jul/2026 08:20:13] "GET /catalog/?category=Engine%20Parts HTTP/1.1" 200 11111
+[30/Jul/2026 08:20:33] "GET /users/login/ HTTP/1.1" 200 11352
+[30/Jul/2026 08:21:25] "GET / HTTP/1.1" 200 14296
+[30/Jul/2026 08:29:13] "GET / HTTP/1.1" 200 13342
+[30/Jul/2026 08:29:13] "GET /static/css/style.css?v=2 HTTP/1.1" 200 20038
+[30/Jul/2026 08:29:13] "GET /static/js/main.js HTTP/1.1" 200 13284
+Not Found: /favicon.ico
+[30/Jul/2026 08:29:20] "GET /favicon.ico HTTP/1.1" 404 9521
+[30/Jul/2026 08:29:29] "GET /catalog/ HTTP/1.1" 200 23140
+[30/Jul/2026 08:29:32] "GET /product/5/ HTTP/1.1" 200 17768
+[30/Jul/2026 08:29:44] "GET /users/admin/login/ HTTP/1.1" 200 10119
+[30/Jul/2026 08:29:54] "POST /users/admin/login/ HTTP/1.1" 302 0
+[30/Jul/2026 08:29:54] "GET /adminpanel/dashboard/ HTTP/1.1" 200 31134
+[30/Jul/2026 08:29:58] "GET /adminpanel/products/ HTTP/1.1" 200 30790
+[30/Jul/2026 08:30:04] "GET /adminpanel/products/delete/5/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:04] "GET /adminpanel/products/ HTTP/1.1" 200 28092
+[30/Jul/2026 08:30:09] "GET /adminpanel/products/delete/4/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:09] "GET /adminpanel/products/ HTTP/1.1" 200 25013
+[30/Jul/2026 08:30:15] "GET /adminpanel/products/delete/3/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:15] "GET /adminpanel/products/ HTTP/1.1" 200 21934
+[30/Jul/2026 08:30:19] "GET /adminpanel/products/delete/2/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:19] "GET /adminpanel/products/ HTTP/1.1" 200 18855
+[30/Jul/2026 08:30:23] "GET /adminpanel/products/delete/1/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:23] "GET /adminpanel/products/ HTTP/1.1" 200 15440
+[30/Jul/2026 08:30:25] "GET / HTTP/1.1" 200 13082
+[30/Jul/2026 08:30:28] "GET /catalog/ HTTP/1.1" 200 10843
+[30/Jul/2026 08:30:31] "GET /about/ HTTP/1.1" 200 17400
+[30/Jul/2026 08:30:44] "GET / HTTP/1.1" 200 13082
+[30/Jul/2026 08:30:47] "GET /seller/dashboard/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:47] "GET / HTTP/1.1" 200 13457
+[30/Jul/2026 08:30:53] "GET /seller/dashboard/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:53] "GET / HTTP/1.1" 200 13457
+[30/Jul/2026 08:30:58] "GET /users/logout/ HTTP/1.1" 302 0
+[30/Jul/2026 08:30:58] "GET / HTTP/1.1" 200 13704
+[30/Jul/2026 08:31:03] "GET /users/admin/login/ HTTP/1.1" 200 10119
+[30/Jul/2026 08:31:12] "POST /users/admin/login/ HTTP/1.1" 302 0
+[30/Jul/2026 08:31:12] "GET /adminpanel/dashboard/ HTTP/1.1" 200 26408
+[30/Jul/2026 08:31:18] "GET /adminpanel/sellers/ HTTP/1.1" 200 16396
+[30/Jul/2026 08:31:21] "GET /adminpanel/buyers/ HTTP/1.1" 200 14504
+[30/Jul/2026 08:31:24] "GET /adminpanel/products/ HTTP/1.1" 200 15059
+[30/Jul/2026 08:31:29] "GET /adminpanel/sellers/ HTTP/1.1" 200 16396
+[30/Jul/2026 08:31:32] "GET /adminpanel/buyers/ HTTP/1.1" 200 14504
+[30/Jul/2026 19:43:30] "GET /users/logout/ HTTP/1.1" 302 0
+[30/Jul/2026 19:43:30] "GET / HTTP/1.1" 200 13704
+[30/Jul/2026 19:43:30] "GET /static/css/style.css?v=2 HTTP/1.1" 304 0
+[30/Jul/2026 19:43:40] "GET /users/register/ HTTP/1.1" 200 12521
+[30/Jul/2026 19:45:24] "POST /users/register/ HTTP/1.1" 200 12964
+SendAfrica SMS request error: HTTPSConnectionPool(host='api.sendafrica.online', port=443): Max retries exceeded with url: /v1/sms/ (Caused by NameResolutionError("HTTPSConnection(host='api.sendafrica.online', port=443): Failed to resolve 'api.sendafrica.online' ([Errno 11001] getaddrinfo failed)"))
+[30/Jul/2026 19:45:57] "POST /users/register/ HTTP/1.1" 302 0
+[30/Jul/2026 19:45:57] "GET /users/register/verify/ HTTP/1.1" 200 10949
+[30/Jul/2026 19:46:34] "GET /users/register/ HTTP/1.1" 200 12521
+[30/Jul/2026 19:54:34] "GET / HTTP/1.1" 200 13342
+[30/Jul/2026 21:25:20] "GET / HTTP/1.1" 200 13342
+[30/Jul/2026 21:25:20] "GET /static/css/style.css?v=2 HTTP/1.1" 200 20038
+[30/Jul/2026 21:25:42] "GET /static/js/main.js HTTP/1.1" 200 13284
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\__init__.py", line 395, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'allauth'
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\__init__.py", line 395, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'allauth'
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\__init__.py", line 395, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'allauth'
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\__init__.py", line 395, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'allauth'
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\core\management\__init__.py", line 395, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\M.I.S.H.Q.A.H\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'allauth'

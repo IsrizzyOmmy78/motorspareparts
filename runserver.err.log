@@ -1,0 +1,119 @@
+Watching for file changes with StatReloader
+[29/Jul/2026 07:08:20] "GET /payments/process/27/ HTTP/1.1" 200 9981
+AZsubay create-order failed: status=502 body={"error":{"code":"payment_provider_error","message":"Unable to create payment order.","details":{"error":"create provider payment order: sonicpesa error 500: {\"status\":\"error\",\"message\":\"Internal server error!\",\"error\":\"error\"}"}}}
+
+AZsubay payment creation failed for order 27
+Traceback (most recent call last):
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\payments\views.py", line 53, in process_payment
+    result = azsubay_api.create_payment_order(
+        provider=provider,
+    ...<8 lines>...
+        },
+    )
+  File "C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\payments\azsubay.py", line 56, in create_payment_order
+    raise Exception(f"AZsubay payment creation failed: {err.get('message', 'unknown error')}")
+Exception: AZsubay payment creation failed: Unable to create payment order.
+[29/Jul/2026 07:08:53] "POST /payments/process/27/ HTTP/1.1" 302 0
+[29/Jul/2026 07:08:53] "GET /payments/process/27/ HTTP/1.1" 200 10413
+[29/Jul/2026 07:14:26] "GET /delivery/ HTTP/1.1" 200 16670
+[29/Jul/2026 07:14:30] "POST /delivery/select/ HTTP/1.1" 302 0
+[29/Jul/2026 07:14:30] "GET /users/login/?next=/delivery/select/ HTTP/1.1" 200 11348
+[29/Jul/2026 07:16:43] "GET /users/register/ HTTP/1.1" 200 12438
+[29/Jul/2026 07:17:39] "GET / HTTP/1.1" 200 11183
+[29/Jul/2026 07:17:50] "GET /catalog/?category=Engine%20Parts HTTP/1.1" 200 29739
+[29/Jul/2026 07:17:59] "GET /product/12/ HTTP/1.1" 200 27299
+[29/Jul/2026 07:18:11] "POST /cart/add/12/ HTTP/1.1" 302 0
+[29/Jul/2026 07:18:11] "GET /cart/ HTTP/1.1" 200 11553
+[29/Jul/2026 07:18:14] "GET /orders/checkout/ HTTP/1.1" 200 10255
+[29/Jul/2026 07:18:35] "POST /orders/checkout/ HTTP/1.1" 302 0
+[29/Jul/2026 07:18:35] "GET /payments/process/28/ HTTP/1.1" 200 10129
+[29/Jul/2026 07:19:00] "POST /payments/process/28/ HTTP/1.1" 302 0
+[29/Jul/2026 07:19:01] "GET /payments/processing/28/ HTTP/1.1" 200 23392
+[29/Jul/2026 07:19:08] "GET /payments/check-status/28/ HTTP/1.1" 200 71
+[29/Jul/2026 07:19:18] "GET /payments/check-status/28/ HTTP/1.1" 200 71
+[29/Jul/2026 07:19:28] "GET /payments/check-status/28/ HTTP/1.1" 200 71
+[29/Jul/2026 07:19:38] "GET /payments/check-status/28/ HTTP/1.1" 200 71
+[29/Jul/2026 07:19:46] "GET / HTTP/1.1" 200 11183
+[29/Jul/2026 07:19:48] "GET /payments/check-status/28/ HTTP/1.1" 200 71
+[29/Jul/2026 07:19:50] "GET /catalog/ HTTP/1.1" 200 49833
+[29/Jul/2026 07:20:01] "GET /product/12/ HTTP/1.1" 200 27299
+[29/Jul/2026 07:20:06] "POST /cart/add/12/ HTTP/1.1" 302 0
+[29/Jul/2026 07:20:07] "GET /cart/ HTTP/1.1" 200 11553
+[29/Jul/2026 07:20:09] "GET /orders/checkout/ HTTP/1.1" 200 10255
+[29/Jul/2026 07:20:21] "POST /orders/checkout/ HTTP/1.1" 302 0
+[29/Jul/2026 07:20:22] "GET /payments/process/29/ HTTP/1.1" 200 10129
+[29/Jul/2026 07:20:49] "POST /payments/process/29/ HTTP/1.1" 302 0
+[29/Jul/2026 07:20:49] "GET /payments/processing/29/ HTTP/1.1" 200 23386
+[29/Jul/2026 07:20:56] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:05] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:14] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:23] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:34] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:42] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:21:51] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:00] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:09] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:18] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:28] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:34] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:41] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:48] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:22:57] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:05] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:13] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:22] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:31] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:38] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:23:52] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:02] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:09] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:16] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:24] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:32] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:39] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:46] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:24:53] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:01] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:08] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:16] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:24] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:32] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:38] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:45] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:25:53] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+[29/Jul/2026 07:26:03] "GET /payments/check-status/29/ HTTP/1.1" 200 71
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\payments\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\venv\Lib\site-packages\django\db\models\fields\__init__.py:1670: RuntimeWarning: DateTimeField Payment.payment_date received a naive datetime (2026-07-29 07:26:13.537823) while time zone support is active.
+  warnings.warn(
+[29/Jul/2026 07:26:13] "GET /payments/check-status/29/ HTTP/1.1" 200 75
+[29/Jul/2026 07:26:17] "GET /payments/status/29/ HTTP/1.1" 200 10107
+[29/Jul/2026 13:14:45] "GET /payments/process/27/ HTTP/1.1" 200 9981
+[29/Jul/2026 13:15:41] "GET / HTTP/1.1" 200 11183
+[29/Jul/2026 13:15:56] "GET / HTTP/1.1" 200 11183
+Not Found: /phone/28/
+[29/Jul/2026 13:16:20] "GET /phone/28/ HTTP/1.1" 404 9515
+[29/Jul/2026 13:17:04] "GET / HTTP/1.1" 200 11183
+[29/Jul/2026 13:17:57] "GET / HTTP/1.1" 200 11442
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\motorspareparts\settings.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\verification\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\verification\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\orders\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\orders\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\delivery\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\delivery\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\sellers\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\adminpanel\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\adminpanel\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\M.I.S.H.Q.A.H\Desktop\motorspareparts\motorspareparts\sellers\views.py changed, reloading.
+Watching for file changes with StatReloader

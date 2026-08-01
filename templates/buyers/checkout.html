@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Checkout</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Checkout Form -->
+        <div class="col-md-8 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Shipping Information</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Shipping Address</label>
+                            {{ form.shipping_address }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">City</label>
+                            {{ form.shipping_city }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Country</label>
+                            {{ form.shipping_country }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Postal Code</label>
+                            {{ form.shipping_postal_code }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Phone Number</label>
+                            {{ form.phone_number }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Notes (Optional)</label>
+                            {{ form.notes }}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Place Order</button>
+                    <a href="{% url 'delivery' %}" class="btn btn-outline-glass">
+                        <i class="fas fa-arrow-left me-2"></i>Change Delivery Method
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Order Summary</h4>
+                {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white">{{ item.product.name|truncatechars:30 }}</span>
+                        <span class="text-white">Tsh{{ item.total_price }}</span>
+                    </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">Subtotal</span>
+                    <span class="text-white">Tsh{{ subtotal }}</span>
+                </div>
+                {% if delivery_method == 'pickup' %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">Pick Up</span>
+                    <span class="text-white" style="color: #00ff88;">FREE</span>
+                </div>
+                {% elif delivery_method %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">Delivery ({{ delivery_method|title }})</span>
+                    <span class="text-white">Tsh{{ shipping }}</span>
+                </div>
+                {% else %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">Shipping</span>
+                    <span class="text-white">Tsh{{ shipping }}</span>
+                </div>
+                {% endif %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">Tax (18%)</span>
+                    <span class="text-white">Tsh{{ tax }}</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-white fw-bold">Total</span>
+                    <span class="text-white fw-bold">Tsh{{ total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

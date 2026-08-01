@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Nearby Shops - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    .shop-list-item {
+        background: rgba(30, 30, 60, 0.6);
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+    }
+    .shop-list-item:hover {
+        border-color: rgba(0, 212, 255, 0.5);
+        transform: translateX(5px);
+    }
+    #routeInfo {
+        display: none;
+        background: rgba(0, 212, 255, 0.1);
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        border-radius: 10px;
+        padding: 10px 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white"><i class="fas fa-map-marked-alt me-2" style="color: #00d4ff;"></i>Nearby Spare Parts Shops</h1>
+                <p class="text-white mb-0">Find trusted sellers near your location</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-4">
+            <div class="glassmorphism-card">
+                <div id="routeInfo" class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-white small"><i class="fas fa-route me-1" style="color: #00d4ff;"></i><span id="routeText"></span></span>
+                        <button class="btn btn-sm" style="background: rgba(255,68,68,0.2); color: #ff4444; border: 1px solid rgba(255,68,68,0.4);" onclick="clearRoute()"><i class="fas fa-times me-1"></i>Clear</button>
+                    </div>
+                </div>
+                <div id="map" style="height: 500px; border-radius: 15px;"></div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card">
+                <h5 class="text-white mb-3"><i class="fas fa-store me-2" style="color: #00d4ff;"></i>Shop List</h5>
+                <div id="shop-list">
+                    {% for seller in sellers %}
+                    <div class="shop-list-item">
+                        <h6 class="text-white mb-1">{{ seller.business_name }}</h6>
+                        <p class="text-white-50 small mb-1">
+                            <i class="fas fa-map-marker-alt me-1" style="color: #00d4ff;"></i>
+                            {{ seller.shop_address }}, {{ seller.shop_city }}, {{ seller.shop_country }}
+                        </p>
+                        <p class="text-white-50 small mb-1">
+                            <i class="fas fa-phone me-1" style="color: #00d4ff;"></i>
+                            {{ seller.user.phone_number|default:"No phone" }}
+                        </p>
+                        {% if seller.latitude and seller.longitude %}
+                        <div class="d-flex gap-2 mt-2">
+                            <button class="btn btn-sm" style="background: rgba(0, 212, 255, 0.2); color: #00d4ff; border: 1px solid rgba(0, 212, 255, 0.4);" onclick="drawRoute({{ seller.latitude }}, {{ seller.longitude }})">
+                                <i class="fas fa-directions me-1"></i>Directions
+                            </button>
+                            <button class="btn btn-sm" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4);" onclick="focusMap({{ seller.latitude }}, {{ seller.longitude }})">
+                                <i class="fas fa-crosshairs me-1"></i>Show on Map
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-store-slash fa-3x mb-3" style="color: #00d4ff;"></i>
+                        <p class="text-white">No shops available yet.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    var map = L.map('map').setView([-6.7924, 39.2083], 12);
+    var routeLayer = null;
+    var userPosition = null;
+    var userMarker = null;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var markers = [];
+
+    {% for seller in sellers %}
+        {% if seller.latitude and seller.longitude %}
+            var marker{{ seller.id }} = L.marker([{{ seller.latitude }}, {{ seller.longitude }}]).addTo(map);
+            marker{{ seller.id }}.bindPopup(`
+                <div style="min-width: 180px;">
+                    <strong>{{ seller.business_name }}</strong><br>
+                    <small>{{ seller.shop_address }}, {{ seller.shop_city }}</small><br>
+                    <small>Phone: {{ seller.user.phone_number|default:"N/A" }}</small><br>
+                    <button onclick="drawRoute({{ seller.latitude }}, {{ seller.longitude }})" class="btn btn-primary btn-sm mt-2">Get Directions</button>
+                </div>
+            `);
+            markers.push({id: {{ seller.id }}, lat: {{ seller.latitude }}, lng: {{ seller.longitude }}});
+        {% endif %}
+    {% endfor %}
+
+    function focusMap(lat, lng) {
+        map.setView([lat, lng], 16);
+        markers.forEach(function(m) {
+            if (m.lat === lat && m.lng === lng) {
+                map.eachLayer(function(layer) {
+                    if (layer instanceof L.Marker && layer.getLatLng && layer.getLatLng().lat === lat && layer.getLatLng().lng === lng) {
+                        layer.openPopup();
+                    }
+                });
+            }
+        });
+    }
+
+    function drawRoute(destLat, destLng) {
+        if (!navigator.geolocation) {
+            alert('Geolocation is not supported by your browser.');
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var originLat = position.coords.latitude;
+            var originLng = position.coords.longitude;
+            userPosition = { lat: originLat, lng: originLng };
+
+            var url = 'https://router.project-osrm.org/route/v1/driving/' +
+                originLng + ',' + originLat + ';' + destLng + ',' + destLat +
+                '?overview=full&geometries=geojson';
+
+            fetch(url)
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (!data.routes || !data.routes.length) {
+                        alert('No route found.');
+                        return;
+                    }
+                    var route = data.routes[0];
+                    var dist = (route.distance / 1000).toFixed(1);
+                    var mins = Math.round(route.duration / 60);
+                    var durText = mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'min' : mins + ' min';
+
+                    document.getElementById('routeText').textContent = dist + ' km · ' + durText + ' by car';
+                    document.getElementById('routeInfo').style.display = 'block';
+
+                    if (routeLayer) map.removeLayer(routeLayer);
+                    var coords = route.geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
+                    routeLayer = L.polyline(coords, { color: '#00d4ff', weight: 5, opacity: 0.8 }).addTo(map);
+
+                    if (!userMarker) {
+                        userMarker = L.marker([originLat, originLng], {
+                            icon: L.divIcon({
+                                className: '',
+                                html: '<div style="background: #00d4ff; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 8px rgba(0,212,255,0.6);"></div>'
+                            })
+                        }).addTo(map).bindPopup('<strong>You are here</strong>');
+                    }
+
+                    map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
+                })
+                .catch(function() {
+                    alert('Failed to calculate route.');
+                });
+        }, function() {
+            alert('Could not detect your location. Please allow location access.');
+        }, { enableHighAccuracy: true });
+    }
+
+    function clearRoute() {
+        if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+        document.getElementById('routeInfo').style.display = 'none';
+    }
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var userLat = position.coords.latitude;
+            var userLng = position.coords.longitude;
+            userPosition = { lat: userLat, lng: userLng };
+
+            userMarker = L.marker([userLat, userLng], {
+                icon: L.divIcon({
+                    className: '',
+                    html: '<div style="background: #00d4ff; width: 20px; height: 20px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,212,255,0.5);"></div>'
+                })
+            }).addTo(map);
+            userMarker.bindPopup('<strong>Your Location</strong>').openPopup();
+            map.setView([userLat, userLng], 13);
+        });
+    }
+</script>
+{% endblock %}

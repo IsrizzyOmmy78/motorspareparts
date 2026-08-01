@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify Phone - Motor Spare Parts{% endblock %}
+
+{% block extra_css %}
+<style>
+    .otp-container {
+        max-width: 420px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(0, 212, 255, 0.15);
+        border-radius: 16px;
+        padding: 40px 30px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        margin: 60px auto;
+    }
+
+    .otp-container h2 {
+        color: #00d4ff;
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+    }
+
+    .otp-container p {
+        color: #b0b0b0;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .otp-container .info {
+        color: #888;
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+    }
+
+    .otp-input-group {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin: 25px 0;
+    }
+
+    .otp-input-group input {
+        width: 48px;
+        height: 56px;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #00d4ff;
+        background: rgba(0, 212, 255, 0.05);
+        border: 2px solid rgba(0, 212, 255, 0.3);
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .otp-input-group input:focus {
+        border-color: #00d4ff;
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+    }
+
+    .btn-verify {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #00d4ff, #0099cc);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-verify:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-resend {
+        display: inline-block;
+        margin-top: 15px;
+        color: #00d4ff;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .btn-resend:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="otp-container">
+                <h2>Verify Your Phone</h2>
+                <p>We've sent a 6-digit code to your phone number ending in <strong>{{ phone_last4 }}</strong>.</p>
+                <p class="info">Code expires in 5 minutes.</p>
+
+                {% if otp_expired %}
+                <div class="alert alert-warning">
+                    Your verification code has expired. <a href="{% url 'register' %}" style="color: #00d4ff;">Register again</a> to receive a new code.
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="otp-input-group" id="otp-group">
+                        <input type="text" maxlength="1" name="d1" required autofocus>
+                        <input type="text" maxlength="1" name="d2" required>
+                        <input type="text" maxlength="1" name="d3" required>
+                        <input type="text" maxlength="1" name="d4" required>
+                        <input type="text" maxlength="1" name="d5" required>
+                        <input type="text" maxlength="1" name="d6" required>
+                    </div>
+                    <input type="hidden" name="code" id="otp-code">
+                    <button type="submit" class="btn-verify">Verify & Activate Account</button>
+                </form>
+
+                <a href="{% url 'register' %}" class="btn-resend">Start Over</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.otp-input-group input');
+    const codeField = document.getElementById('otp-code');
+    const form = codeField.closest('form');
+
+    inputs.forEach((input, idx) => {
+        input.addEventListener('input', function() {
+            if (this.value.length === 1 && idx < inputs.length - 1) {
+                inputs[idx + 1].focus();
+            }
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && this.value === '' && idx > 0) {
+                inputs[idx - 1].focus();
+            }
+        });
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const paste = (e.clipboardData || window.clipboardData).getData('text').trim();
+            if (/^\d{6}$/.test(paste)) {
+                inputs.forEach((inp, i) => { inp.value = paste[i]; });
+                inputs[5].focus();
+            }
+        });
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let code = '';
+        inputs.forEach(inp => { code += inp.value; });
+        if (code.length === 6) {
+            codeField.value = code;
+            form.submit();
+        } else {
+            alert('Please enter all 6 digits.');
+        }
+    });
+});
+</script>
+{% endblock %}

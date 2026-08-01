@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Products - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-sidebar {
+        background: rgba(20, 20, 40, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100vh;
+        position: sticky;
+        top: 20px;
+    }
+    
+    .admin-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    
+    .admin-sidebar .nav-link:hover,
+    .admin-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+        transform: translateX(5px);
+    }
+    
+    .admin-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .admin-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .admin-table-container {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+    }
+    
+    /* Table text color fix */
+    .table-glass th,
+    .table-glass td {
+        color: #f0f0f0 !important;
+    }
+    html[data-theme="light"] .table-glass th {
+        color: #0f172a !important;
+    }
+    html[data-theme="light"] .table-glass td {
+        color: #334155 !important;
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .admin-sidebar {
+            margin-bottom: 20px;
+            height: auto;
+            position: relative;
+        }
+        
+        .admin-content {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user-shield fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Admin Panel</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_sellers' %}">
+                        <i class="fas fa-store"></i> Manage Sellers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_buyers' %}">
+                        <i class="fas fa-users"></i> Manage Buyers
+                    </a>
+                    <a class="nav-link active" href="{% url 'manage_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_payments' %}">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inquiries' %}">
+                        <i class="fas fa-envelope"></i> Inquiries
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_reports' %}">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_settings' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="col-md-9">
+            <div class="admin-content">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-white mb-2">Manage Products 📦</h2>
+                        <p class="text-white mb-0">View and manage all products from all sellers</p>
+                    </div>
+                </div>
+                
+                <!-- Search and Filter -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <form method="GET" class="d-flex gap-2">
+                            <input type="text" class="form-control glassmorphism-input" name="search" placeholder="Search products..." value="{{ search_query }}">
+                            <button type="submit" class="btn btn-glass">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <form method="GET" class="d-flex gap-2">
+                            <select class="form-select glassmorphism-input" name="status" onchange="this.form.submit()">
+                                <option value="">All Status</option>
+                                <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending Approval</option>
+                                <option value="approved" {% if status_filter == 'approved' %}selected{% endif %}>Approved</option>
+                                <option value="available" {% if status_filter == 'available' %}selected{% endif %}>Available</option>
+                                <option value="out_of_stock" {% if status_filter == 'out_of_stock' %}selected{% endif %}>Out of Stock</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <form method="GET" class="d-flex gap-2">
+                            <select class="form-select glassmorphism-input" name="category" onchange="this.form.submit()">
+                                <option value="">All Categories</option>
+                                {% for category in categories %}
+                                <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                            {% if search_query or status_filter or category_filter %}
+                            <a href="{% url 'manage_products' %}" class="btn btn-glass">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="admin-table-container">
+                    {% if products %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Seller</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Approved</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for product in products %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    {% if product.images.first %}
+                                                        <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
+                                                    {% else %}
+                                                        <div class="rounded me-2 bg-secondary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                            <i class="fas fa-image text-muted"></i>
+                                                        </div>
+                                                    {% endif %}
+                                                    <div>
+                                                        <strong class="text-white">{{ product.name|truncatechars:25 }}</strong>
+                                                        <br>
+                                                        <small class="text-white" style="opacity: 0.7;">{{ product.part_number }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-white">{{ product.seller.business_name }}</td>
+                                            <td class="text-white">{{ product.category.name }}</td>
+                                            <td class="text-white">Tsh {{ product.price }}</td>
+                                            <td class="text-white">{{ product.quantity }}</td>
+                                            <td>
+                                                <span class="badge {% if product.status == 'available' %}bg-success{% elif product.status == 'sold' %}bg-info{% else %}bg-warning{% endif %}">
+                                                    {{ product.get_status_display|default:product.status }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge {% if product.is_approved %}bg-success{% else %}bg-warning{% endif %}">
+                                                    {% if product.is_approved %}Approved{% else %}Pending{% endif %}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a href="{% url 'approve_product' product.id %}" class="btn btn-sm btn-glass" title="{% if product.is_approved %}Unapprove{% else %}Approve{% endif %}">
+                                                        <i class="fas fa-{% if product.is_approved %}times-circle{% else %}check-circle{% endif %}"></i>
+                                                    </a>
+                                                    <a href="{% url 'admin_delete_product' product.id %}" class="btn btn-sm btn-glass" style="background: rgba(220, 53, 69, 0.8);" title="Delete" onclick="return confirm('Are you sure you want to delete this product?');">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-box fa-4x mb-3" style="color: #00d4ff;"></i>
+                            <h4 class="text-white mb-3">No products found</h4>
+                            <p class="text-white mb-4">Products will appear here when sellers add them to the platform</p>
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-glass">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

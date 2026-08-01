@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Inventory - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== Dark Mode (default) - White/Light Text ===== */
+    .glassmorphism-nav .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .nav-link:hover {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .navbar-brand {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .dropdown-toggle {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item:hover {
+        color: #00d4ff !important;
+    }
+
+    .dashboard-sidebar .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+    }
+
+    /* ===== Light Mode - Black Text ===== */
+    html[data-theme="light"] .glassmorphism-nav .nav-link {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .nav-link:hover {
+        color: #2563eb !important;
+        text-shadow: none;
+    }
+    html[data-theme="light"] .glassmorphism-nav .navbar-brand {
+        color: #2563eb !important;
+        text-shadow: none !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-toggle {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item {
+        color: #333333 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item:hover {
+        color: #2563eb !important;
+    }
+
+    html[data-theme="light"] .dashboard-sidebar .nav-link {
+        color: #334155 !important;
+    }
+    html[data-theme="light"] .dashboard-sidebar .nav-link:hover,
+    html[data-theme="light"] .dashboard-sidebar .nav-link.active {
+        background: rgba(37, 99, 235, 0.08);
+        color: #2563eb !important;
+    }
+
+    /* ===== Shared Sidebar & Content Styles ===== */
+    .dashboard-sidebar {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+    .dashboard-sidebar .nav-link {
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        transform: translateX(5px);
+    }
+    .dashboard-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    .dashboard-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px;">
+                        <i class="fas fa-user fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Seller Dashboard</h5>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'seller_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_products' %}">
+                        <i class="fas fa-box"></i> My Products
+                    </a>
+                    <a class="nav-link" href="{% url 'add_product' %}">
+                        <i class="fas fa-plus"></i> Add Product
+                    </a>
+                    <a class="nav-link active" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_profile' %}">
+                        <i class="fas fa-user-cog"></i> Profile
+                    </a>
+                    <hr>
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Update Inventory Content -->
+        <div class="col-md-9">
+            <div class="dashboard-content">
+                <h2 class="text-white mb-4">Update Inventory: {{ product.name }}</h2>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Current Quantity</label>
+                            <input type="number" class="form-control glassmorphism-input" value="{{ inventory.quantity }}" disabled>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">New Quantity *</label>
+                            {{ form.quantity }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Reorder Level</label>
+                            {{ form.reorder_level }}
+                        </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Update Inventory</button>
+                            <a href="{% url 'manage_inventory' %}" class="btn btn-outline-light">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Delivery - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Update Delivery Status</h1>
+                <p class="text-white">Tracking Number: {{ delivery.tracking_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Update Status</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="text-white">Status *</label>
+                        <select name="status" class="form-select glassmorphism-input">
+                            <option value="pending" {% if delivery.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="picked_up" {% if delivery.status == 'picked_up' %}selected{% endif %}>Picked Up</option>
+                            <option value="in_transit" {% if delivery.status == 'in_transit' %}selected{% endif %}>In Transit</option>
+                            <option value="delivered" {% if delivery.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                            <option value="cancelled" {% if delivery.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Location</label>
+                        <input type="text" name="location" class="form-control glassmorphism-input" placeholder="Current location">
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Notes</label>
+                        <textarea name="notes" class="form-control glassmorphism-input" rows="3" placeholder="Additional notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Delivery</button>
+                    <a href="{% url 'order_detail' delivery.order.id %}" class="btn btn-outline-light">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Notifications</h1>
+                <p class="text-white">{{ notifications.count }} notifications</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                {% if notifications %}
+                    <div class="list-group">
+                        {% for notification in notifications %}
+                            <div class="list-group-item glassmorphism-card mb-2 {% if not notification.is_read %}border-primary{% endif %}">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="ms-2 me-auto">
+                                        <div class="fw-bold">{{ notification.title }}</div>
+                                        <p class="mb-1">{{ notification.message }}</p>
+                                        <small class="text-muted">{{ notification.created_at|date:"F d, Y H:i" }}</small>
+                                    </div>
+                                    <span class="badge bg-{{ notification.notification_type|default:'primary' }} ms-3">
+                                        {{ notification.get_notification_type_display }}
+                                    </span>
+                                </div>
+                                {% if notification.link %}
+                                    <a href="{{ notification.link }}" class="btn btn-sm btn-primary mt-2">View Details</a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-bell fa-4x text-white mb-3"></i>
+                        <h4 class="text-white">No notifications</h4>
+                        <p class="text-white">You're all caught up!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Categories - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Manage Categories</h1>
+                <p class="text-white">View and manage product categories</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Add New Category</h4>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="text-white">Category Name *</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Description</label>
+                        {{ form.description }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-white">Icon (Font Awesome)</label>
+                        {{ form.icon }}
+                        <small class="text-white">e.g., fa-car, fa-cogs, fa-battery-full</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Category</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Existing Categories</h4>
+                {% if categories %}
+                    <div class="table-responsive">
+                        <table class="table table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Icon</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for category in categories %}
+                                    <tr>
+                                        <td>{{ category.name }}</td>
+                                        <td>{{ category.description|truncatechars:50|default:'-' }}</td>
+                                        <td><i class="fas fa-{{ category.icon|default:'cogs' }}"></i></td>
+                                        <td>
+                                            <span class="badge {% if category.is_active %}bg-success{% else %}bg-danger{% endif %}">
+                                                {% if category.is_active %}Active{% else %}Inactive{% endif %}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-tags fa-4x text-white mb-3"></i>
+                        <h4 class="text-white">No categories yet</h4>
+                        <p class="text-white">Add categories to organize your products</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

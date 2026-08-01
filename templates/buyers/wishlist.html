@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Wishlist - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white"><i class="fas fa-heart me-2" style="color: #00d4ff;"></i>My Wishlist</h1>
+                <p class="text-white">{{ wishlist_items.count }} items saved</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        {% if wishlist_items %}
+            {% for item in wishlist_items %}
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="product-card position-relative">
+                        {% if item.product.images.first %}
+                            <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}" loading="lazy">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=No+Image" alt="{{ item.product.name }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.product.name|truncatechars:40 }}</h5>
+                            <div class="price">Tsh{{ item.product.price }}</div>
+                            <p class="text-muted small">By {{ item.product.seller.business_name }}</p>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'product_detail' item.product.id %}" class="btn btn-glass flex-grow-1">View Details</a>
+                                <form action="{% url 'add_to_cart' item.product.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-glass">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </form>
+                                <form action="{% url 'remove_from_wishlist' item.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-glass">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="glassmorphism-card text-center py-5">
+                    <i class="fas fa-heart fa-4x mb-3" style="color: #00d4ff;"></i>
+                    <h4 class="text-white">Your wishlist is empty</h4>
+                    <p class="text-white mb-4">Save products you love by clicking the heart icon</p>
+                    <a href="{% url 'catalog' %}" class="btn btn-glass">Browse Catalog</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

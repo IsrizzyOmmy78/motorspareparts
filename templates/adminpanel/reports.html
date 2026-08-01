@@ -1,0 +1,421 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports & Analytics - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-sidebar {
+        background: rgba(20, 20, 40, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100vh;
+        position: sticky;
+        top: 20px;
+    }
+    
+    .admin-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    
+    .admin-sidebar .nav-link:hover,
+    .admin-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+        transform: translateX(5px);
+    }
+    
+    .admin-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .admin-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .admin-table-container {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .admin-sidebar {
+            margin-bottom: 20px;
+            height: auto;
+            position: relative;
+        }
+        
+        .admin-content {
+            padding: 20px;
+        }
+    }
+
+    /* Print styles */
+    @media print {
+        nav.navbar,
+        footer.glassmorphism-footer,
+        .admin-sidebar,
+        .col-md-3,
+        .export-section {
+            display: none !important;
+        }
+
+        .container,
+        .row {
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .col-md-9 {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+        }
+
+        body,
+        .glassmorphism-bg {
+            background: #ffffff !important;
+        }
+
+        .admin-content {
+            background: #ffffff !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+
+        .admin-content h2,
+        .admin-content h5,
+        .text-white {
+            color: #000000 !important;
+        }
+
+        .admin-table-container {
+            background: #ffffff !important;
+            border: 1px solid #cccccc !important;
+            box-shadow: none !important;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .table-glass {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #dddddd !important;
+        }
+
+        .table-glass thead {
+            background: #f2f2f2 !important;
+        }
+
+        .table-glass th,
+        .table-glass td {
+            color: #000000 !important;
+            border-bottom: 1px solid #dddddd !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user-shield fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Admin Panel</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_sellers' %}">
+                        <i class="fas fa-store"></i> Manage Sellers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_buyers' %}">
+                        <i class="fas fa-users"></i> Manage Buyers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_payments' %}">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inquiries' %}">
+                        <i class="fas fa-envelope"></i> Inquiries
+                    </a>
+                    <a class="nav-link active" href="{% url 'admin_reports' %}">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_settings' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="col-md-9">
+            <div class="admin-content">
+                <!-- Header -->
+                <div id="reportContent">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-white mb-2">Reports & Analytics 📊</h2>
+                        <p class="text-white mb-0">View comprehensive reports and analytics</p>
+                    </div>
+                </div>
+
+                <!-- Sales Report -->
+                <div class="admin-table-container">
+                    <h5 class="text-white mb-3"><i class="fas fa-chart-line me-2" style="color: #00d4ff;"></i>Monthly Sales Report</h5>
+                    {% if sales_data %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Total Sales</th>
+                                        <th>Order Count</th>
+                                        <th>Average Order Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for data in sales_data %}
+                                        <tr>
+                                            <td class="text-white">{{ data.created_at__month }}</td>
+                                            <td class="text-white">Tsh {{ data.total_sales|floatformat:2 }}</td>
+                                            <td class="text-white">{{ data.order_count }}</td>
+                                            <td class="text-white">
+                                                {% if data.order_count > 0 %}Tsh {% widthratio data.total_sales data.order_count 1 %}{% else %}Tsh 0{% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-white">No sales data available</p>
+                    {% endif %}
+                </div>
+
+                <!-- Top Sellers -->
+                <div class="admin-table-container">
+                    <h5 class="text-white mb-3"><i class="fas fa-trophy me-2" style="color: #ffc107;"></i>Top Sellers</h5>
+                    {% if top_sellers %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Business Name</th>
+                                        <th>Email</th>
+                                        <th>Total Products</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for seller in top_sellers %}
+                                        <tr>
+                                            <td class="text-white"><strong>#{{ forloop.counter }}</strong></td>
+                                            <td class="text-white">{{ seller.business_name }}</td>
+                                            <td class="text-white">{{ seller.user.email }}</td>
+                                            <td class="text-white">{{ seller.product_count }}</td>
+                                            <td class="text-white">
+                                                <i class="fas fa-star" style="color: #ffc107;"></i> {{ seller.rating|floatformat:1 }}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-white">No seller data available</p>
+                    {% endif %}
+                </div>
+
+                <!-- Top Products -->
+                <div class="admin-table-container">
+                    <h5 class="text-white mb-3"><i class="fas fa-box me-2" style="color: #00d4ff;"></i>Top Products</h5>
+                    {% if top_products %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Product Name</th>
+                                        <th>Seller</th>
+                                        <th>Price</th>
+                                        <th>Order Count</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for product in top_products %}
+                                        <tr>
+                                            <td class="text-white"><strong>#{{ forloop.counter }}</strong></td>
+                                            <td class="text-white">{{ product.name }}</td>
+                                            <td class="text-white">{{ product.seller.business_name }}</td>
+                                            <td class="text-white">Tsh {{ product.price }}</td>
+                                            <td class="text-white">{{ product.order_count }}</td>
+                                            <td class="text-white">{{ product.quantity }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-white">No product data available</p>
+                    {% endif %}
+                </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="admin-table-container export-section">
+                    <h5 class="text-white mb-3"><i class="fas fa-download me-2" style="color: #00d4ff;"></i>Export Reports</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-glass w-100" id="exportPdfBtn" type="button">
+                                <i class="fas fa-file-pdf me-2"></i>Export as PDF
+                            </button>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-glass w-100" id="exportExcelBtn" type="button">
+                                <i class="fas fa-file-excel me-2"></i>Export as Excel
+                            </button>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <button class="btn btn-glass w-100" id="printReportBtn" type="button">
+                                <i class="fas fa-print me-2"></i>Print Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var reportContent = document.getElementById('reportContent');
+    var pdfBtn = document.getElementById('exportPdfBtn');
+    var excelBtn = document.getElementById('exportExcelBtn');
+    var printBtn = document.getElementById('printReportBtn');
+
+    if (printBtn) {
+        printBtn.addEventListener('click', function() {
+            window.print();
+        });
+    }
+
+    if (pdfBtn && reportContent) {
+        pdfBtn.addEventListener('click', function() {
+            if (typeof window.html2pdf === 'undefined') {
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js', function() {
+                    generatePdf(reportContent);
+                });
+            } else {
+                generatePdf(reportContent);
+            }
+        });
+    }
+
+    if (excelBtn) {
+        excelBtn.addEventListener('click', function() {
+            if (typeof window.XLSX === 'undefined') {
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', function() {
+                    generateExcel();
+                });
+            } else {
+                generateExcel();
+            }
+        });
+    }
+});
+
+function loadScript(src, callback) {
+    var script = document.createElement('script');
+    script.src = src;
+    script.onload = callback;
+    document.head.appendChild(script);
+}
+
+function generatePdf(element) {
+    var opt = {
+        margin: 10,
+        filename: 'motorparts_reports.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    window.html2pdf().set(opt).from(element).save();
+}
+
+function generateExcel() {
+    var workbook = XLSX.utils.book_new();
+    var sections = document.querySelectorAll('#reportContent .admin-table-container');
+    var exported = false;
+
+    sections.forEach(function(section, index) {
+        var table = section.querySelector('table');
+        if (!table) return;
+        var titleEl = section.querySelector('h5');
+        var title = titleEl ? titleEl.textContent.replace(/[^\w\s-]/g, '').trim() : 'Report_' + (index + 1);
+        title = title.replace(/[*\/?\\\[\]:]/g, '').trim().substring(0, 31);
+        var sheet = XLSX.utils.table_to_sheet(table);
+        XLSX.utils.book_append_sheet(workbook, sheet, title);
+        exported = true;
+    });
+
+    if (exported) {
+        XLSX.writeFile(workbook, 'motorparts_reports.xlsx');
+    }
+}
+</script>
+{% endblock %}

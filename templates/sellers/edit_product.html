@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Product - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-sidebar {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100%;
+    }
+    
+    .dashboard-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+    }
+    
+    .dashboard-sidebar .nav-link i {
+        margin-right: 10px;
+        width: 20px;
+    }
+    
+    .dashboard-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+    }
+    
+    .image-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    
+    .image-preview img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid rgba(100, 200, 255, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px;">
+                        <i class="fas fa-store fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Seller Dashboard</h5>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'seller_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'add_product' %}">
+                        <i class="fas fa-plus"></i> Add Product
+                    </a>
+                    <a class="nav-link active" href="{% url 'seller_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_inbox' %}" style="position: relative;">
+                        <i class="fas fa-envelope"></i> Messages
+                        {% if seller_unread_messages > 0 %}
+                            <span style="background: #ff4444; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.7rem; margin-left: auto;">{{ seller_unread_messages }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_profile' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Edit Product Content -->
+        <div class="col-md-9">
+            <div class="dashboard-content">
+                <h2 class="text-white mb-2"><i class="fas fa-edit me-2" style="color: #00d4ff;"></i>Edit Product</h2>
+                <p class="text-white mb-4">Update the details for: {{ product.name }}</p>
+                
+                <form method="POST" enctype="multipart/form-data" id="editProductForm">
+                    {% csrf_token %}
+                    <div class="row">
+                        <!-- Basic Information -->
+                        <div class="col-12 mb-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-info-circle me-2" style="color: #00d4ff;"></i>Basic Information</h4>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Product Name *</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Category *</label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Description *</label>
+                            {{ form.description }}
+                        </div>
+                        
+                        <!-- Pricing & Inventory -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-money-bill-wave me-2" style="color: #00d4ff;"></i>Pricing & Inventory</h4>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Price (Tsh) *</label>
+                            {{ form.price }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Original Price (Tsh)</label>
+                            {{ form.original_price }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Quantity *</label>
+                            {{ form.quantity }}
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-cogs me-2" style="color: #00d4ff;"></i>Product Details</h4>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Condition</label>
+                            {{ form.condition }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Brand</label>
+                            {{ form.brand }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Model</label>
+                            {{ form.model }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Year</label>
+                            {{ form.year }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Part Number</label>
+                            {{ form.part_number }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Status</label>
+                            {{ form.status }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Vehicle Compatibility</label>
+                            {{ form.compatibility }}
+                        </div>
+                        
+                        <!-- Current Images -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-images me-2" style="color: #00d4ff;"></i>Current Images</h4>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="image-preview">
+                                {% for image in product.images.all %}
+                                    <img src="{{ image.image.url }}" alt="{{ product.name }}">
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Options -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-sliders-h me-2" style="color: #00d4ff;"></i>Additional Options</h4>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="form-check">
+                                {{ form.is_featured }}
+                                <label class="form-check-label text-white" for="{{ form.is_featured.id_for_label }}">
+                                    <i class="fas fa-star me-2" style="color: #00d4ff;"></i>Featured Product
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-12 mt-4">
+                            <button type="submit" class="btn btn-glass me-2">
+                                <i class="fas fa-save me-2"></i>Update Product
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-glass me-2">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                            <a href="{% url 'seller_products' %}" class="btn btn-glass" style="background: rgba(220, 53, 69, 0.8);">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Form validation
+document.getElementById('editProductForm').addEventListener('submit', function(e) {
+    const name = document.querySelector('input[name="name"]').value;
+    const category = document.querySelector('select[name="category"]').value;
+    const description = document.querySelector('textarea[name="description"]').value;
+    const price = document.querySelector('input[name="price"]').value;
+    const quantity = document.querySelector('input[name="quantity"]').value;
+    
+    if (!name || !category || !description || !price || !quantity) {
+        e.preventDefault();
+        alert('Please fill in all required fields');
+        return;
+    }
+    
+    if (parseFloat(price) <= 0) {
+        e.preventDefault();
+        alert('Price must be greater than 0');
+        return;
+    }
+    
+    if (parseInt(quantity) < 0) {
+        e.preventDefault();
+        alert('Quantity cannot be negative');
+        return;
+    }
+});
+</script>
+{% endblock %}

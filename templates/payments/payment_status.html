@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Status - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">Payment Status</h1>
+                <p class="text-white">Order {{ order.order_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-4">
+            <div class="glassmorphism-card">
+                {% if payment %}
+                    {% if payment.status == 'completed' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+                        <h2 class="text-success">Payment Successful!</h2>
+                        <p class="text-white">Your payment has been confirmed.</p>
+                    </div>
+                    {% elif payment.status == 'processing' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-spinner fa-pulse fa-5x text-info mb-3"></i>
+                        <h2 class="text-info">Payment Processing</h2>
+                        <p class="text-white">Your payment is being processed. Please wait for confirmation.</p>
+                    </div>
+                    {% elif payment.status == 'pending' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-clock fa-5x text-warning mb-3"></i>
+                        <h2 class="text-warning">Payment Pending</h2>
+                        <p class="text-white">Your payment is pending.</p>
+                    </div>
+                    {% elif payment.status == 'failed' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-times-circle fa-5x text-danger mb-3"></i>
+                        <h2 class="text-danger">Payment Failed</h2>
+                        <p class="text-white">Your payment could not be processed.</p>
+                    </div>
+                    {% elif payment.status == 'cancelled' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-ban fa-5x text-secondary mb-3"></i>
+                        <h2 class="text-secondary">Payment Cancelled</h2>
+                        <p class="text-white">The payment was cancelled.</p>
+                    </div>
+                    {% elif payment.status == 'expired' %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-hourglass-end fa-5x text-secondary mb-3"></i>
+                        <h2 class="text-secondary">Payment Expired</h2>
+                        <p class="text-white">The payment window has expired.</p>
+                    </div>
+                    {% else %}
+                    <div class="text-center mb-4">
+                        <i class="fas fa-info-circle fa-5x text-info mb-3"></i>
+                        <h2 class="text-info">{{ payment.get_status_display }}</h2>
+                        <p class="text-white">Your payment status has been updated.</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-4">
+                        <h5 class="text-white mb-3">Payment Details</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">Transaction ID</label>
+                                <p class="text-white fw-bold">{{ payment.transaction_id }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">Amount</label>
+                                <p class="text-white fw-bold">Tsh{{ payment.amount }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">Payment Method</label>
+                                <p class="text-white fw-bold">{{ payment.get_payment_method_display }}</p>
+                            </div>
+                            {% if payment.phone_number %}
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">Phone Number</label>
+                                <p class="text-white fw-bold">{{ payment.phone_number }}</p>
+                            </div>
+                            {% endif %}
+                            {% if payment.azsubay_payment_id %}
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">AZsubay Reference</label>
+                                <p class="text-white fw-bold small">{{ payment.azsubay_payment_id }}</p>
+                            </div>
+                            {% endif %}
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white-50">Status</label>
+                                <p class="text-white fw-bold">
+                                    <span class="badge {% if payment.status == 'completed' %}bg-success{% elif payment.status == 'processing' %}bg-info{% elif payment.status == 'pending' %}bg-warning{% elif payment.status == 'failed' or payment.status == 'expired' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                        {{ payment.get_status_display }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                <div class="text-center mb-4">
+                    <i class="fas fa-clock fa-5x text-info mb-3"></i>
+                    <h2 class="text-info">No Payment Found</h2>
+                    <p class="text-white">No payment has been initiated for this order yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Order Summary</h4>
+                {% for item in order.items.all %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-white">{{ item.product_name|truncatechars:25 }}</span>
+                    <span class="text-white">Tsh{{ item.total }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-white fw-bold">Total</span>
+                    <span class="text-white fw-bold">Tsh{{ order.total }}</span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    {% if payment and payment.azsubay_payment_id %}
+                    <a href="{% url 'refresh_payment_status' order.id %}" class="btn btn-outline-info">
+                        <i class="fas fa-sync me-2"></i>Check Payment Status
+                    </a>
+                    {% endif %}
+                    {% if payment and payment.status == 'failed' or payment.status == 'cancelled' or payment.status == 'expired' %}
+                    <a href="{% url 'process_payment' order.id %}" class="btn btn-primary">
+                        <i class="fas fa-redo me-2"></i>Try Again
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-light">
+                        <i class="fas fa-eye me-2"></i>View Order
+                    </a>
+                    <a href="{% url 'my_orders' %}" class="btn btn-outline-light">
+                        <i class="fas fa-list me-2"></i>My Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

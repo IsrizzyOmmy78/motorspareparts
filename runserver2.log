@@ -1,0 +1,197 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:24:25
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:28:15
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:28:22
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:38:25
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:38:32
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:38:39
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:38:54
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:38:58
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:39:46
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:43:58
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:49:01
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:49:13
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:49:34
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:49:40
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 11 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, adminpanel, buyers, notifications, orders, reviews, sellers, verification.
+Run 'python manage.py migrate' to apply them.
+July 30, 2026 - 04:49:46
+Django version 6.0.5, using settings 'motorspareparts.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.0/howto/deployment/

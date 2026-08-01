@@ -1,0 +1,5 @@
+Watching for file changes with StatReloader
+[31/Jul/2026 02:29:01] "GET /users/register/ HTTP/1.1" 200 12335
+Not Found: /favicon.ico
+[31/Jul/2026 02:29:02] "GET /favicon.ico HTTP/1.1" 404 9673
+[31/Jul/2026 02:35:56] "GET /users/login/ HTTP/1.1" 200 11173

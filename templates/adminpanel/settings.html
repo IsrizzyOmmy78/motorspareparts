@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Settings - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-sidebar {
+        background: rgba(20, 20, 40, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100vh;
+        position: sticky;
+        top: 20px;
+    }
+    
+    .admin-sidebar .nav-link {
+        color: #e0e0e0 !important;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    
+    .admin-sidebar .nav-link:hover,
+    .admin-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+        transform: translateX(5px);
+    }
+    
+    .admin-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .admin-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .settings-card {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .admin-sidebar {
+            margin-bottom: 20px;
+            height: auto;
+            position: relative;
+        }
+        
+        .admin-content {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user-shield fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Admin Panel</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_sellers' %}">
+                        <i class="fas fa-store"></i> Manage Sellers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_buyers' %}">
+                        <i class="fas fa-users"></i> Manage Buyers
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_payments' %}">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inquiries' %}">
+                        <i class="fas fa-envelope"></i> Inquiries
+                    </a>
+                    <a class="nav-link" href="{% url 'admin_reports' %}">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </a>
+                    <a class="nav-link active" href="{% url 'admin_settings' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="col-md-9">
+            <div class="admin-content">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-white mb-2">Admin Settings ⚙️</h2>
+                        <p class="text-white mb-0">Manage platform configuration and preferences</p>
+                    </div>
+                </div>
+
+                <!-- Profile Settings -->
+                <div class="settings-card">
+                    <h5 class="text-white mb-3"><i class="fas fa-user me-2" style="color: #00d4ff;"></i>Profile Settings</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Username</label>
+                                <input type="text" class="form-control glassmorphism-input" value="{{ request.user.username }}" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Email</label>
+                                <input type="email" class="form-control glassmorphism-input" value="{{ request.user.email }}" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">New Password</label>
+                                <input type="password" class="form-control glassmorphism-input" placeholder="Enter new password">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Confirm Password</label>
+                                <input type="password" class="form-control glassmorphism-input" placeholder="Confirm new password">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-glass">Update Profile</button>
+                    </form>
+                </div>
+
+                <!-- Platform Settings -->
+                <div class="settings-card">
+                    <h5 class="text-white mb-3"><i class="fas fa-cogs me-2" style="color: #00d4ff;"></i>Platform Settings</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Platform Name</label>
+                                <input type="text" class="form-control glassmorphism-input" value="Motor Spare Parts Trading Platform">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Contact Email</label>
+                                <input type="email" class="form-control glassmorphism-input" value="support@motorspareparts.com">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Contact Phone</label>
+                                <input type="text" class="form-control glassmorphism-input" value="+255 123 456 789">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Currency</label>
+                                <select class="form-select glassmorphism-input">
+                                    <option selected>TZS (Tanzanian Shilling)</option>
+                                    <option>USD (US Dollar)</option>
+                                    <option>EUR (Euro)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-glass">Save Settings</button>
+                    </form>
+                </div>
+
+                <!-- Payment Settings -->
+                <div class="settings-card">
+                    <h5 class="text-white mb-3"><i class="fas fa-credit-card me-2" style="color: #00d4ff;"></i>Payment Settings</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Enable M-Pesa</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Enable Airtel Money</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Enable Tigo Pesa</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label text-white">Enable CRDB Bank</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label text-white">Enable NMB Bank</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox">
+                                    <label class="form-check-label text-white">Enable Cash on Delivery</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-glass">Save Payment Settings</button>
+                    </form>
+                </div>
+
+                <!-- Delivery Settings -->
+                <div class="settings-card">
+                    <h5 class="text-white mb-3"><i class="fas fa-truck me-2" style="color: #00d4ff;"></i>Delivery Settings</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Default Delivery Fee</label>
+                                <input type="number" class="form-control glassmorphism-input" value="5000">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Free Delivery Threshold</label>
+                                <input type="number" class="form-control glassmorphism-input" value="50000">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Estimated Delivery Time (days)</label>
+                                <input type="number" class="form-control glassmorphism-input" value="3">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white">Delivery Radius (km)</label>
+                                <input type="number" class="form-control glassmorphism-input" value="50">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-glass">Save Delivery Settings</button>
+                    </form>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-card">
+                    <h5 class="text-white mb-3"><i class="fas fa-bell me-2" style="color: #00d4ff;"></i>Notification Settings</h5>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Email Notifications</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">SMS Notifications</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">New Order Alerts</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">New Seller Registration Alerts</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Low Stock Alerts</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                    <label class="form-check-label text-white">Payment Alerts</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-glass">Save Notification Settings</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventory Management - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== Dark Mode (default) - White/Light Text ===== */
+    .glassmorphism-nav .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .nav-link:hover {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .navbar-brand {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .dropdown-toggle {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item:hover {
+        color: #00d4ff !important;
+    }
+
+    .dashboard-sidebar .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        background: rgba(0, 212, 255, 0.2);
+        color: #00d4ff !important;
+    }
+
+    /* ===== Light Mode - Black Text ===== */
+    html[data-theme="light"] .glassmorphism-nav .nav-link {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .nav-link:hover {
+        color: #2563eb !important;
+        text-shadow: none;
+    }
+    html[data-theme="light"] .glassmorphism-nav .navbar-brand {
+        color: #2563eb !important;
+        text-shadow: none !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-toggle {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item {
+        color: #333333 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item:hover {
+        color: #2563eb !important;
+    }
+
+    html[data-theme="light"] .dashboard-sidebar .nav-link {
+        color: #334155 !important;
+    }
+    html[data-theme="light"] .dashboard-sidebar .nav-link:hover,
+    html[data-theme="light"] .dashboard-sidebar .nav-link.active {
+        background: rgba(37, 99, 235, 0.08);
+        color: #2563eb !important;
+    }
+
+    /* ===== Shared Sidebar & Content Styles ===== */
+    .dashboard-sidebar {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+    .dashboard-sidebar .nav-link {
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        transform: translateX(5px);
+    }
+    .dashboard-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    .dashboard-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .inventory-stat-card {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    .inventory-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px 0 rgba(0, 212, 255, 0.3);
+    }
+    .inventory-stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #00d4ff;
+        margin-bottom: 5px;
+    }
+    .inventory-stat-label {
+        color: #e0e0e0;
+        font-size: 0.9rem;
+    }
+    .table-container {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Seller Dashboard</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'seller_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_products' %}">
+                        <i class="fas fa-box"></i> My Products
+                    </a>
+                    <a class="nav-link" href="{% url 'add_product' %}">
+                        <i class="fas fa-plus"></i> Add Product
+                    </a>
+                    <a class="nav-link active" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_profile' %}">
+                        <i class="fas fa-user-cog"></i> Profile
+                    </a>
+                    <hr>
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Inventory Content -->
+        <div class="col-md-9">
+            <div class="dashboard-content">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="text-white mb-2">Inventory Management</h2>
+                        <p class="text-white mb-0">Monitor and manage your product inventory</p>
+                    </div>
+                    <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-glass">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+                
+                <!-- Inventory Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="inventory-stat-card">
+                            <div class="inventory-stat-value">{{ total_products }}</div>
+                            <div class="inventory-stat-label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="inventory-stat-card">
+                            <div class="inventory-stat-value">{{ low_stock_products.count }}</div>
+                            <div class="inventory-stat-label">Low Stock (≤{{ low_stock_threshold }})</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="inventory-stat-card">
+                            <div class="inventory-stat-value" style="color: #dc3545;">{{ out_of_stock_products.count }}</div>
+                            <div class="inventory-stat-label">Out of Stock</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Products -->
+                <div class="table-container">
+                    <h5 class="text-white mb-3"><i class="fas fa-exclamation-triangle me-2" style="color: #ffc107;"></i>Low Stock Products</h5>
+                    {% if low_stock_products %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Current Stock</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for product in low_stock_products %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ product.name|truncatechars:25 }}</strong>
+                                                <br>
+                                                <small style="opacity: 0.7;">{{ product.part_number|default:"-" }}</small>
+                                            </td>
+                                            <td>{{ product.category.name|default:"-" }}</td>
+                                            <td>
+                                                <span class="badge bg-warning">{{ product.quantity }}</span>
+                                            </td>
+                                            <td>Tsh {{ product.price }}</td>
+                                            <td>
+                                                <span class="badge {% if product.status == 'available' %}bg-success{% else %}bg-warning{% endif %}">
+                                                    {{ product.get_status_display|default:product.status }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'update_inventory' product.id %}" class="btn btn-sm btn-primary">Update Stock</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-check-circle fa-3x mb-3" style="color: #28a745;"></i>
+                            <p class="text-white">No low stock products - all well stocked!</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Out of Stock Products -->
+                <div class="table-container">
+                    <h5 class="text-white mb-3"><i class="fas fa-times-circle me-2" style="color: #dc3545;"></i>Out of Stock Products</h5>
+                    {% if out_of_stock_products %}
+                        <div class="table-responsive">
+                            <table class="table table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for product in out_of_stock_products %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ product.name|truncatechars:25 }}</strong>
+                                                <br>
+                                                <small style="opacity: 0.7;">{{ product.part_number|default:"-" }}</small>
+                                            </td>
+                                            <td>{{ product.category.name|default:"-" }}</td>
+                                            <td>Tsh {{ product.price }}</td>
+                                            <td>
+                                                <span class="badge bg-danger">Out of Stock</span>
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'update_inventory' product.id %}" class="btn btn-sm btn-primary">Restock</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-check-circle fa-3x mb-3" style="color: #28a745;"></i>
+                            <p class="text-white">No out of stock products - great job!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

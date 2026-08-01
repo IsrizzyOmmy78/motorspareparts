@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Delivery - Motor Spare Parts Trading System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h1 class="text-white">How Would You Like To Get Your Parts?</h1>
+                <p class="text-white">Choose between picking up from the seller or having it delivered to you</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Main Options -->
+    <div class="row mb-5">
+        <!-- Pick Up Option -->
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card text-center h-100" style="border: 2px solid transparent; transition: border 0.3s;" onmouseover="this.style.border-color='#00ff88'" onmouseout="this.style.border-color='transparent'">
+                <i class="fas fa-store fa-4x mb-3" style="color: #00ff88;"></i>
+                <h3 class="text-white mb-3">Pick Up</h3>
+                <p class="text-white mb-3">Pick up your order directly from the seller's shop</p>
+                <h4 class="text-white mb-3">FREE</h4>
+                <ul class="text-start text-white small mb-4">
+                    <li><i class="fas fa-check me-2" style="color: #00ff88;"></i>No delivery charges</li>
+                    <li><i class="fas fa-check me-2" style="color: #00ff88;"></i>Get your parts immediately</li>
+                    <li><i class="fas fa-check me-2" style="color: #00ff88;"></i>Inspect before you collect</li>
+                    <li><i class="fas fa-check me-2" style="color: #00ff88;"></i>Seller's location shown on map</li>
+                </ul>
+                <form method="POST" action="{% url 'select_delivery' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="delivery_method" value="pickup">
+                    <button type="submit" class="btn btn-glass w-100 py-2">
+                        <i class="fas fa-hand-pointer me-2"></i>Choose Pick Up
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delivery Option -->
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card text-center h-100" style="border: 2px solid transparent; transition: border 0.3s;" onmouseover="this.style.border-color='#00d4ff'" onmouseout="this.style.border-color='transparent'">
+                <i class="fas fa-truck fa-4x mb-3" style="color: #00d4ff;"></i>
+                <h3 class="text-white mb-3">Delivery</h3>
+                <p class="text-white mb-3">We deliver your parts to your doorstep</p>
+                <p class="text-white mb-3 small">Choose a delivery method below</p>
+                <ul class="text-start text-white small mb-4">
+                    <li><i class="fas fa-check me-2" style="color: #00d4ff;"></i>Door-to-door service</li>
+                    <li><i class="fas fa-check me-2" style="color: #00d4ff;"></i>Track your delivery</li>
+                    <li><i class="fas fa-check me-2" style="color: #00d4ff;"></i>Insurance included</li>
+                    <li><i class="fas fa-check me-2" style="color: #00d4ff;"></i>Express option available</li>
+                </ul>
+                <a href="#delivery-methods" class="btn btn-glass w-100 py-2">
+                    <i class="fas fa-arrow-down me-2"></i>See Delivery Options
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Methods (only for delivery option) -->
+    <div class="row mb-5" id="delivery-methods">
+        <div class="col-md-12">
+            <h2 class="text-white mb-4"><i class="fas fa-truck me-2" style="color: #00d4ff;"></i>Delivery Methods</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card text-center h-100">
+                <i class="fas fa-motorcycle fa-3x mb-3" style="color: #00d4ff;"></i>
+                <h4 class="text-white">Motorcycle</h4>
+                <p class="text-white mb-2">Fast and efficient for small parts</p>
+                <h5 class="text-white mb-2">Tsh 3</h5>
+                <p class="text-white small mb-3">Estimated: 1-2 hours</p>
+                <ul class="text-start text-white small mb-3">
+                    <li><i class="fas fa-check me-2"></i>Perfect for small items</li>
+                    <li><i class="fas fa-check me-2"></i>Quick delivery</li>
+                    <li><i class="fas fa-check me-2"></i>Real-time tracking</li>
+                </ul>
+                <form method="POST" action="{% url 'select_delivery' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="delivery_method" value="motorcycle">
+                    <button type="submit" class="btn btn-glass w-100">Select</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card text-center h-100">
+                <i class="fas fa-car fa-3x mb-3" style="color: #00d4ff;"></i>
+                <h4 class="text-white">Car</h4>
+                <p class="text-white mb-2">For medium to large parts</p>
+                <h5 class="text-white mb-2">Tsh 5</h5>
+                <p class="text-white small mb-3">Estimated: 2-4 hours</p>
+                <ul class="text-start text-white small mb-3">
+                    <li><i class="fas fa-check me-2"></i>Medium to large items</li>
+                    <li><i class="fas fa-check me-2"></i>Secure transport</li>
+                    <li><i class="fas fa-check me-2"></i>Door-to-door service</li>
+                </ul>
+                <form method="POST" action="{% url 'select_delivery' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="delivery_method" value="car">
+                    <button type="submit" class="btn btn-glass w-100">Select</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="glassmorphism-card text-center h-100">
+                <i class="fas fa-bolt fa-3x mb-3" style="color: #00d4ff;"></i>
+                <h4 class="text-white">Express</h4>
+                <p class="text-white mb-2">Urgent delivery for all sizes</p>
+                <h5 class="text-white mb-2">Tsh 8</h5>
+                <p class="text-white small mb-3">Estimated: 30-60 minutes</p>
+                <ul class="text-start text-white small mb-3">
+                    <li><i class="fas fa-check me-2"></i>Priority service</li>
+                    <li><i class="fas fa-check me-2"></i>Fastest delivery</li>
+                    <li><i class="fas fa-check me-2"></i>24/7 availability</li>
+                </ul>
+                <form method="POST" action="{% url 'select_delivery' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="delivery_method" value="express">
+                    <button type="submit" class="btn btn-glass w-100">Select</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Charges Table -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-3">Delivery Charges</h4>
+                <table class="table table-glass">
+                    <thead>
+                        <tr>
+                            <th>Distance</th>
+                            <th>Motorcycle</th>
+                            <th>Car</th>
+                            <th>Express</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0-5 km</td>
+                            <td>Tsh 3</td>
+                            <td>Tsh 5</td>
+                            <td>Tsh 8</td>
+                        </tr>
+                        <tr>
+                            <td>5-10 km</td>
+                            <td>Tsh 4</td>
+                            <td>Tsh 6</td>
+                            <td>Tsh 9</td>
+                        </tr>
+                        <tr>
+                            <td>10-20 km</td>
+                            <td>Tsh 5</td>
+                            <td>Tsh 7</td>
+                            <td>Tsh 9</td>
+                        </tr>
+                        <tr>
+                            <td>20+ km</td>
+                            <td>Tsh 6</td>
+                            <td>Tsh 8</td>
+                            <td>Tsh 10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-3">Delivery Information</h4>
+                <ul class="text-white">
+                    <li class="mb-2"><i class="fas fa-clock me-2" style="color: #00d4ff;"></i>Delivery hours: 7:00 AM - 9:00 PM</li>
+                    <li class="mb-2"><i class="fas fa-phone me-2" style="color: #00d4ff;"></i>Support: +255 625 293 720</li>
+                    <li class="mb-2"><i class="fas fa-envelope me-2" style="color: #00d4ff;"></i>Email: motorparts@gmail.com</li>
+                    <li class="mb-2"><i class="fas fa-shield-alt me-2" style="color: #00d4ff;"></i>Insurance included for all deliveries</li>
+                    <li class="mb-2"><i class="fas fa-undo me-2" style="color: #00d4ff;"></i>Free returns within 7 days</li>
+                    <li><i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>Coverage: Dar es Salaam & surrounding</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Delivery -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="glassmorphism-card">
+                <h4 class="text-white mb-4">Track Your Delivery</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control glassmorphism-input" placeholder="Enter tracking number (e.g., ORD-12345)">
+                            <button class="btn btn-glass">Track</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="{% url 'nearby_shops' %}" class="btn btn-glass w-100">
+                            <i class="fas fa-map-marker-alt me-2"></i>Find Nearby Shops
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

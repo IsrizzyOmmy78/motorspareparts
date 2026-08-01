@@ -1,0 +1,492 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Dashboard - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== Dark Mode (default) - White/Light Text ===== */
+    .glassmorphism-nav .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .nav-link:hover {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .navbar-brand {
+        color: #00d4ff !important;
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    .glassmorphism-nav .dropdown-toggle {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item {
+        color: #e0e0e0 !important;
+    }
+    .glassmorphism-nav .dropdown-item:hover {
+        color: #00d4ff !important;
+    }
+
+    .dashboard-sidebar .nav-link {
+        color: #e0e0e0 !important;
+    }
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        background: rgba(0, 6, 8, 0.2)
+        color: #00d4ff !important;
+    }
+
+    /* ===== Light Mode - Black Text ===== */
+    html[data-theme="light"] .glassmorphism-nav .nav-link {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .nav-link:hover {
+        color: #2563eb !important;
+        text-shadow: none;
+    }
+    html[data-theme="light"] .glassmorphism-nav .navbar-brand {
+        color: #2563eb !important;
+        text-shadow: none !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-toggle {
+        color: #000000 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item {
+        color: #333333 !important;
+    }
+    html[data-theme="light"] .glassmorphism-nav .dropdown-item:hover {
+        color: #2563eb !important;
+    }
+
+    html[data-theme="light"] .dashboard-sidebar .nav-link {
+        color: #334155 !important;
+    }
+    html[data-theme="light"] .dashboard-sidebar .nav-link:hover,
+    html[data-theme="light"] .dashboard-sidebar .nav-link.active {
+        background: rgba(37, 99, 235, 0.08);
+        color: #2563eb !important;
+    }
+
+    /* ===== Shared Sidebar & Content Styles ===== */
+    .dashboard-sidebar {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+    
+    .dashboard-sidebar .nav-link {
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+    }
+    
+    .dashboard-sidebar .nav-link:hover,
+    .dashboard-sidebar .nav-link.active {
+        transform: translateX(5px);
+    }
+    
+    .dashboard-sidebar .nav-link i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .dashboard-content {
+        background: rgba(30, 30, 60, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(1, 7, 9, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .stat-card {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px 0 rgba(0, 212, 255, 0.3);
+        border-color: rgba(0, 212, 255, 0.5);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(0, 212, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        color: #00d4ff;
+        font-size: 24px;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover .stat-icon {
+        transform: scale(1.1);
+        background: rgba(0, 212, 255, 0.3);
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #00d4ff;
+        margin-bottom: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover .stat-value {
+        color: #00ffff;
+    }
+    
+    .stat-label {
+        color: #e0e0e0;
+        font-size: 0.9rem;
+    }
+    
+    .notification-panel {
+        background: rgba(30, 30, 60, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(100, 200, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .notification-item {
+        background: rgba(0, 212, 255, 0.1);
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        border-left: 3px solid #00d4ff;
+        transition: all 0.3s ease;
+    }
+    
+    .notification-item:hover {
+        background: rgba(0, 212, 255, 0.2);
+        transform: translateX(5px);
+    }
+    
+    .notification-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .quick-action-btn {
+        background: rgba(0, 212, 255, 0.2);
+        border: 1px solid rgba(0, 212, 255, 0.5);
+        color: #00d4ff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .quick-action-btn:hover {
+        background: rgba(0, 212, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    }
+    
+    .loading-spinner {
+        display: none;
+        text-align: center;
+        padding: 40px;
+    }
+    
+    .loading-spinner.active {
+        display: block;
+    }
+    
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 212, 255, 0.3);
+        border-top: 4px solid #00d4ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .dashboard-sidebar {
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-content {
+            padding: 20px;
+        }
+        
+        .stat-card {
+            margin-bottom: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-sidebar">
+                <div class="text-center mb-4">
+                    {% if seller.user.profile_image %}
+                        <img src="{{ seller.user.profile_image.url }}" alt="{{ seller.business_name }}" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover; border: 3px solid rgba(0, 212, 255, 0.5);">
+                    {% else %}
+                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                            <i class="fas fa-store fa-2x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <h5 class="text-white">{{ seller.business_name }}</h5>
+                    <p class="text-white small">{{ seller.user.email }}</p>
+                    <p class="text-white small">{{ seller.shop_city }}, {{ seller.shop_country }}</p>
+                    <div class="badge {% if seller.is_verified %}bg-success{% else %}bg-warning{% endif %}">
+                        {% if seller.is_verified %}Verified Seller{% else %}Pending Verification{% endif %}
+                    </div>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="{% url 'seller_dashboard' %}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'add_product' %}">
+                        <i class="fas fa-plus"></i> Add Product
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_products' %}">
+                        <i class="fas fa-box"></i> Manage Products
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_orders' %}">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{% url 'manage_inventory' %}">
+                        <i class="fas fa-warehouse"></i> Inventory
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_inbox' %}" style="position: relative;">
+                        <i class="fas fa-envelope"></i> Messages
+                        {% if seller_unread_messages > 0 %}
+                            <span style="background: #ff4444; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.7rem; margin-left: auto;">{{ seller_unread_messages }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="nav-link" href="{% url 'seller_profile' %}">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="col-md-9">
+            <div class="dashboard-content">
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p class="text-white">Loading dashboard...</p>
+                </div>
+                
+                <!-- Welcome Section -->
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h2 class="text-white mb-2">Welcome back, {{ seller.business_name }}! 👋</h2>
+                        <p class="text-white mb-0">Here's an overview of your store performance</p>
+                        <p class="text-white small">Seller ID: #{{ seller.id }} | Member since: {{ seller.created_at|date:"M Y" }}</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'add_product' %}" class="quick-action-btn">
+                            <i class="fas fa-plus"></i> Add Product
+                        </a>
+                        <a href="{% url 'seller_products' %}" class="quick-action-btn">
+                            <i class="fas fa-box"></i> Manage Products
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Notifications Panel -->
+                <div class="notification-panel">
+                    <h5 class="text-white mb-3"><i class="fas fa-bell me-2" style="color: #00d4ff;"></i>Notifications</h5>
+                    {% if seller_unread_messages > 0 %}
+                    <div class="notification-item" style="border-left-color: #ff4444;">
+                        <p class="text-white mb-1 small"><strong>New Message!</strong> You have {{ seller_unread_messages }} unread message{{ seller_unread_messages|pluralize }} from buyers.</p>
+                        <a href="{% url 'seller_inbox' %}" class="text-white small" style="color: #00d4ff;">View Messages <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                    {% endif %}
+                    <div class="notification-item">
+                        <p class="text-white mb-1 small"><strong>Welcome!</strong> Your seller dashboard has been created successfully.</p>
+                        <p class="text-white small" style="opacity: 0.7;">Just now</p>
+                    </div>
+                    {% if not seller.is_verified %}
+                    <div class="notification-item" style="border-left-color: #ffc107;">
+                        <p class="text-white mb-1 small"><strong>Pending Verification</strong> Your account is awaiting admin verification.</p>
+                        <p class="text-white small" style="opacity: 0.7;">Registration date</p>
+                    </div>
+                    {% endif %}
+                    {% if total_products == 0 %}
+                    <div class="notification-item" style="border-left-color: #17a2b8;">
+                        <p class="text-white mb-1 small"><strong>Get Started</strong> Add your first product to start selling.</p>
+                        <p class="text-white small" style="opacity: 0.7;">Action required</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-value">{{ total_products }}</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value">{{ total_products|default:0 }}</div>
+                            <div class="stat-label">Available</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Out of Stock</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-value">{{ seller.rating|floatformat:1 }}</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Products -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="text-white mb-0"><i class="fas fa-clock me-2" style="color: #00d4ff;"></i>Recent Products</h4>
+                            <a href="{% url 'add_product' %}" class="btn btn-glass">
+                                <i class="fas fa-plus me-2"></i>Add New Product
+                            </a>
+                        </div>
+                        {% if recent_products %}
+                            <div class="table-responsive">
+                                <table class="table table-glass">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for product in recent_products %}
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        {% if product.images.first %}
+                                                            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
+                                                        {% else %}
+                                                            <div class="rounded me-2 bg-secondary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                                <i class="fas fa-image text-muted"></i>
+                                                            </div>
+                                                        {% endif %}
+                                                        <span>{{ product.name|truncatechars:30 }}</span>
+                                                    </div>
+                                                </td>
+                                                <td>Tsh {{ product.price }}</td>
+                                                <td>{{ product.quantity }}</td>
+                                                <td>
+                                                    <span class="badge {% if product.is_in_stock %}bg-success{% else %}bg-danger{% endif %}">
+                                                        {% if product.is_in_stock %}In Stock{% else %}Out of Stock{% endif %}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <a href="{% url 'edit_product' product.id %}" class="btn btn-sm btn-glass me-1">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a href="{% url 'delete_product' product.id %}" class="btn btn-sm btn-glass" style="background: rgba(220, 53, 69, 0.8);">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-box-open fa-4x mb-3" style="color: #00d4ff;"></i>
+                                <h4 class="text-white mb-3">No products yet</h4>
+                                <p class="text-white mb-4">Start by adding your first product to begin selling.</p>
+                                <a href="{% url 'add_product' %}" class="btn btn-glass btn-lg">
+                                    <i class="fas fa-plus me-2"></i>Add Your First Product
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simulate loading animation
+document.addEventListener('DOMContentLoaded', function() {
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const dashboardContent = document.querySelector('.dashboard-content > div:not(.loading-spinner)');
+    
+    // Show loading spinner briefly
+    loadingSpinner.classList.add('active');
+    
+    setTimeout(function() {
+        loadingSpinner.classList.remove('active');
+    }, 500);
+});
+</script>
+{% endblock %}

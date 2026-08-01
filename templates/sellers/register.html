@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Registration - Motor Spare Parts Trading System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .password-toggle {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #00d4ff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="glassmorphism-card">
+                <h2 class="text-white text-center mb-2"><i class="fas fa-store me-2" style="color: #00d4ff;"></i>Seller Registration</h2>
+                <p class="text-white text-center mb-4">Join our marketplace and start selling motor spare parts</p>
+                
+                <form method="POST" id="sellerRegisterForm" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <div>{{ field|title }}: {{ error }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="row">
+                        <!-- Personal Information -->
+                        <div class="col-12 mb-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-user me-2" style="color: #00d4ff;"></i>Personal Information</h4>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Full Name *</label>
+                            {{ form.full_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Email Address *</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Phone Number *</label>
+                            {{ form.phone_number }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Profile Image</label>
+                            {{ form.profile_image }}
+                        </div>
+                        
+                        <!-- Business Information -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-building me-2" style="color: #00d4ff;"></i>Business Information</h4>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Shop Name *</label>
+                            {{ form.business_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-white">Business Type *</label>
+                            {{ form.business_type }}
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Business Description</label>
+                            {{ form.business_description }}
+                        </div>
+                        
+                        <!-- Address Information -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>Address Information</h4>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-white">Physical Address *</label>
+                            {{ form.shop_address }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">City *</label>
+                            {{ form.shop_city }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="text-white">Country *</label>
+                            {{ form.shop_country }}
+                        </div>
+                        {{ form.latitude }}
+                        {{ form.longitude }}
+                        
+                        <!-- GPS Location Picker -->
+                        <div class="col-12 mb-3 mt-3">
+                            <label class="text-white mb-2"><i class="fas fa-map-marker-alt me-2" style="color: #00d4ff;"></i>Shop Location (GPS Coordinates)</label>
+                            <p class="text-white-50 small mb-2">Click the button to automatically detect your shop's exact location, or drag the pin on the map.</p>
+                            <button type="button" class="btn btn-sm mb-2" style="background: #00d4ff; color: #000;" onclick="detectLocation()">
+                                <i class="fas fa-crosshairs me-1"></i>Detect My Location
+                            </button>
+                            <span id="locationStatus" class="text-white-50 small ms-2"></span>
+                            <div id="map" style="height: 250px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);"></div>
+                            <div id="coordsDisplay" class="text-white-50 small mt-2" style="display:none;">
+                                <i class="fas fa-check-circle me-1" style="color: #00ff88;"></i>
+                                Lat: <span id="latDisplay">-</span>, Lng: <span id="lngDisplay">-</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Information -->
+                        <div class="col-12 mb-4 mt-4">
+                            <h4 class="text-white mb-3"><i class="fas fa-lock me-2" style="color: #00d4ff;"></i>Account Information</h4>
+                        </div>
+                        <div class="col-md-6 mb-3 position-relative">
+                            <label class="text-white">Password *</label>
+                            {{ form.password }}
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword1()" id="togglePassword1"></i>
+                        </div>
+                        <div class="col-md-6 mb-3 position-relative">
+                            <label class="text-white">Confirm Password *</label>
+                            {{ form.confirm_password }}
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword2()" id="togglePassword2"></i>
+                        </div>
+                        
+                        <div class="col-md-12 mb-3 form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label text-white" for="terms">
+                                I agree to the <a href="#" style="color: #00d4ff;">Terms of Service</a> and <a href="#" style="color: #00d4ff;">Seller Agreement</a>
+                            </label>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-glass w-100 mb-3">
+                                <i class="fas fa-user-plus me-2"></i>Register as Seller
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-glass w-100 mb-3">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                            <p class="text-white text-center">
+                                Already have an account? <a href="{% url 'login' %}" style="color: #00d4ff;">Login</a>
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function togglePassword1() {
+    const passwordInput = document.querySelector('input[name="password"]');
+    const toggleIcon = document.getElementById('togglePassword1');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+}
+
+function togglePassword2() {
+    const passwordInput = document.querySelector('input[name="confirm_password"]');
+    const toggleIcon = document.getElementById('togglePassword2');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+}
+
+var map, marker;
+var defaultLat = -6.7924;
+var defaultLng = 39.2083;
+
+function initMap(lat, lng) {
+    if (map) { map.remove(); }
+    map = L.map('map').setView([lat, lng], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    marker = L.marker([lat, lng], {draggable: true}).addTo(map);
+    setCoords(lat, lng);
+    marker.on('dragend', function(e) {
+        var pos = e.target.getLatLng();
+        setCoords(pos.lat, pos.lng);
+    });
+    map.on('click', function(e) {
+        marker.setLatLng(e.latlng);
+        setCoords(e.latlng.lat, e.latlng.lng);
+    });
+}
+
+function setCoords(lat, lng) {
+    document.getElementById('id_latitude').value = lat.toFixed(6);
+    document.getElementById('id_longitude').value = lng.toFixed(6);
+    document.getElementById('latDisplay').textContent = lat.toFixed(6);
+    document.getElementById('lngDisplay').textContent = lng.toFixed(6);
+    document.getElementById('coordsDisplay').style.display = 'block';
+}
+
+function detectLocation() {
+    var status = document.getElementById('locationStatus');
+    if (!navigator.geolocation) {
+        status.textContent = 'Geolocation not supported';
+        return;
+    }
+    status.textContent = 'Detecting...';
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        initMap(lat, lng);
+        status.textContent = 'Location detected!';
+    }, function(err) {
+        status.textContent = 'Location denied. Please drag the pin on the map.';
+        initMap(defaultLat, defaultLng);
+    });
+}
+
+initMap(defaultLat, defaultLng);
+
+if (document.getElementById('id_latitude').value) {
+    var lat = parseFloat(document.getElementById('id_latitude').value);
+    var lng = parseFloat(document.getElementById('id_longitude').value);
+    if (!isNaN(lat) && !isNaN(lng)) {
+        initMap(lat, lng);
+    }
+}
+
+// Form validation
+document.getElementById('sellerRegisterForm').addEventListener('submit', function(e) {
+    const fullName = document.querySelector('input[name="full_name"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const phone = document.querySelector('input[name="phone_number"]').value;
+    const businessName = document.querySelector('input[name="business_name"]').value;
+    const businessType = document.querySelector('select[name="business_type"]').value;
+    const address = document.querySelector('textarea[name="shop_address"]').value;
+    const city = document.querySelector('input[name="shop_city"]').value;
+    const country = document.querySelector('input[name="shop_country"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+    const confirmPassword = document.querySelector('input[name="confirm_password"]').value;
+    const terms = document.getElementById('terms').checked;
+    const lat = document.getElementById('id_latitude').value;
+    const lng = document.getElementById('id_longitude').value;
+    
+    if (!fullName || !email || !phone || !businessName || !businessType || !address || !city || !country || !password || !confirmPassword) {
+        e.preventDefault();
+        alert('Please fill in all required fields');
+        return;
+    }
+    
+    if (!lat || !lng) {
+        e.preventDefault();
+        alert('Please detect or select your shop location on the map');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        e.preventDefault();
+        alert('Passwords do not match');
+        return;
+    }
+    
+    if (password.length < 8) {
+        e.preventDefault();
+        alert('Password must be at least 8 characters long');
+        return;
+    }
+    
+    if (!terms) {
+        e.preventDefault();
+        alert('Please agree to the Terms of Service');
+        return;
+    }
+});
+</script>
+{% endblock %}

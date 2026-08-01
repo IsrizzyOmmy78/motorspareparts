@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Message - Admin Panel{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-sidebar { background: rgba(20, 20, 40, 0.95); backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(100, 200, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); padding: 20px; height: 100vh; position: sticky; top: 20px; }
+    .admin-sidebar .nav-link { color: #e0e0e0 !important; padding: 12px 16px; margin-bottom: 8px; border-radius: 10px; transition: all 0.3s ease; display: flex; align-items: center; }
+    .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { background: rgba(0, 212, 255, 0.2); color: #00d4ff !important; transform: translateX(5px); }
+    .admin-sidebar .nav-link i { margin-right: 12px; width: 20px; text-align: center; }
+    .admin-content { background: rgba(30, 30, 60, 0.6); backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(100, 200, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); padding: 30px; }
+    .message-box { background: rgba(30, 30, 60, 0.8); border-radius: 12px; border: 1px solid rgba(100, 200, 255, 0.2); padding: 20px; margin-bottom: 15px; }
+    .reply-box { border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+    .reply-box.admin-reply { background: rgba(255, 193, 7, 0.05); border: 1px solid rgba(255, 193, 7, 0.3); }
+    .reply-box.buyer-reply { background: rgba(40, 167, 69, 0.05); border: 1px solid rgba(40, 167, 69, 0.3); }
+    .reply-box.seller-reply { background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.3); }
+    .thread-line { border-left: 3px solid rgba(100, 200, 255, 0.3); margin-left: 20px; padding-left: 20px; }
+    @media (max-width: 768px) { .admin-sidebar { margin-bottom: 20px; height: auto; position: relative; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; border: 3px solid rgba(0, 212, 255, 0.5);">
+                        <i class="fas fa-user-shield fa-2x text-white"></i>
+                    </div>
+                    <h5 class="text-white">Admin Panel</h5>
+                    <p class="text-white small">{{ request.user.username }}</p>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a class="nav-link" href="{% url 'manage_sellers' %}"><i class="fas fa-store"></i> Manage Sellers</a>
+                    <a class="nav-link" href="{% url 'manage_buyers' %}"><i class="fas fa-users"></i> Manage Buyers</a>
+                    <a class="nav-link" href="{% url 'manage_products' %}"><i class="fas fa-box"></i> Manage Products</a>
+                    <a class="nav-link" href="{% url 'manage_orders' %}"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a class="nav-link" href="{% url 'manage_payments' %}"><i class="fas fa-credit-card"></i> Payments</a>
+                    <a class="nav-link active" href="{% url 'manage_inquiries' %}"><i class="fas fa-envelope"></i> Messages</a>
+                    <a class="nav-link" href="{% url 'admin_reports' %}"><i class="fas fa-chart-line"></i> Reports</a>
+                    <a class="nav-link" href="{% url 'admin_settings' %}"><i class="fas fa-cog"></i> Settings</a>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <a class="nav-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="col-md-9">
+            <div class="admin-content">
+                <a href="{% url 'manage_inquiries' %}" class="btn btn-sm mb-4" style="background: rgba(255,255,255,0.1); color: #fff;">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Messages
+                </a>
+
+                <!-- Original Message -->
+                <div class="message-box">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h4 class="text-white mb-1">{{ inquiry.subject }}</h4>
+                            <p class="text-white-50 small mb-0">
+                                From: <strong>{{ inquiry.name }}</strong> ({{ inquiry.email }})
+                                <span class="badge {% if inquiry.recipient_type == 'admin' %}bg-primary{% else %}bg-info{% endif %} ms-2">
+                                    {{ inquiry.recipient_type|upper }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge {% if inquiry.status == 'resolved' %}bg-success{% elif inquiry.status == 'in_progress' %}bg-info{% else %}bg-warning{% endif %}">
+                                {{ inquiry.get_status_display }}
+                            </span>
+                            <p class="text-white-50 small mb-0 mt-1">{{ inquiry.created_at|date:"M d, Y H:i" }}</p>
+                        </div>
+                    </div>
+                    <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                    <p class="text-white" style="white-space: pre-wrap;">{{ inquiry.message }}</p>
+                </div>
+
+                <!-- Conversation Thread -->
+                {% if replies %}
+                    <h6 class="text-white mb-3"><i class="fas fa-comments me-2" style="color: #00d4ff;"></i>Conversation ({{ replies.count }} repl{{ replies.count|pluralize:"y,ies" }})</h6>
+                    <div class="thread-line mb-4">
+                        {% for reply in replies %}
+                            <div class="reply-box {% if reply.sender_type == 'admin' %}admin-reply{% elif reply.sender_type == 'buyer' %}buyer-reply{% else %}seller-reply{% endif %}">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="text-white mb-0">
+                                        {% if reply.sender_type == 'admin' %}
+                                            <i class="fas fa-user-shield me-1" style="color: #ffc107;"></i> Admin ({{ reply.sender.username }})
+                                        {% elif reply.sender_type == 'buyer' %}
+                                            <i class="fas fa-user me-1" style="color: #28a745;"></i> {{ reply.sender.username }}
+                                        {% else %}
+                                            <i class="fas fa-store me-1" style="color: #00d4ff;"></i> Seller ({{ reply.sender.username }})
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-white-50">{{ reply.created_at|date:"M d, Y H:i" }}</small>
+                                </div>
+                                <p class="text-white mb-0" style="white-space: pre-wrap;">{{ reply.reply }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Reply Form -->
+                <div class="message-box">
+                    <h5 class="text-white mb-3"><i class="fas fa-reply me-2" style="color: #00d4ff;"></i>Reply</h5>
+                    <form method="POST" action="{% url 'admin_inquiry_detail' inquiry.id %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <textarea name="reply" class="form-control glassmorphism-input" rows="5" placeholder="Type your reply..." required></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-glass">
+                                <i class="fas fa-paper-plane me-2"></i>Send Reply
+                            </button>
+                        </div>
+                    </form>
+                    <form action="{% url 'update_inquiry_status' inquiry.id %}" method="POST" class="mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="in_progress">
+                        <button type="submit" class="btn btn-glass" style="background: rgba(255, 193, 7, 0.3);">
+                            <i class="fas fa-clock me-2"></i>Mark In Progress
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

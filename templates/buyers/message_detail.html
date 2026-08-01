@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ inquiry.subject }} - My Messages{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Your Message -->
+            <div class="glassmorphism-card mb-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h4 class="text-white mb-1">{{ inquiry.subject }}</h4>
+                        <p class="text-white-50 small mb-0">
+                            Sent on {{ inquiry.created_at|date:"M d, Y \a\t H:i" }}
+                            {% if inquiry.recipient_type == 'seller' and inquiry.recipient_seller %}
+                                <span class="badge bg-info ms-2">To: {{ inquiry.recipient_seller.business_name }}</span>
+                            {% else %}
+                                <span class="badge bg-primary ms-2">To: Admin</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <span class="badge {% if inquiry.status == 'resolved' %}bg-success{% elif inquiry.status == 'in_progress' %}bg-info{% else %}bg-warning{% endif %}">
+                        {{ inquiry.get_status_display }}
+                    </span>
+                </div>
+                <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                <p class="text-white" style="white-space: pre-wrap;">{{ inquiry.message }}</p>
+            </div>
+
+            <!-- Conversation Thread -->
+            {% if replies %}
+                <h5 class="text-white mb-3"><i class="fas fa-comments me-2" style="color: #00d4ff;"></i>Conversation ({{ replies.count }} repl{{ replies.count|pluralize:"y,ies" }})</h5>
+                {% for reply in replies %}
+                    <div class="glassmorphism-card mb-3" style="border-left: 4px solid {% if reply.sender_type == 'admin' %}#ffc107{% elif reply.sender_type == 'seller' %}#00d4ff{% else %}#28a745{% endif %};">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px; background: {% if reply.sender_type == 'admin' %}rgba(255, 193, 7, 0.2){% elif reply.sender_type == 'seller' %}rgba(0, 212, 255, 0.2){% else %}rgba(40, 167, 69, 0.2){% endif %}; border: 2px solid {% if reply.sender_type == 'admin' %}rgba(255, 193, 7, 0.5){% elif reply.sender_type == 'seller' %}rgba(0, 212, 255, 0.5){% else %}rgba(40, 167, 69, 0.5){% endif %};">
+                                {% if reply.sender_type == 'admin' %}
+                                    <i class="fas fa-user-shield" style="color: #ffc107;"></i>
+                                {% elif reply.sender_type == 'seller' %}
+                                    <i class="fas fa-store" style="color: #00d4ff;"></i>
+                                {% else %}
+                                    <i class="fas fa-user" style="color: #28a745;"></i>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-0">
+                                    {% if reply.sender_type == 'admin' %}
+                                        Admin Reply
+                                    {% elif reply.sender_type == 'seller' %}
+                                        Seller Reply
+                                    {% else %}
+                                        Your Reply
+                                    {% endif %}
+                                </h6>
+                                <small class="text-white-50">{{ reply.created_at|date:"M d, Y \a\t H:i" }}</small>
+                            </div>
+                        </div>
+                        <hr style="border-color: rgba(100, 200, 255, 0.2);">
+                        <p class="text-white mb-0" style="white-space: pre-wrap;">{{ reply.reply }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="glassmorphism-card text-center py-4 mb-4">
+                    <i class="fas fa-clock fa-2x mb-3" style="color: #ffc107;"></i>
+                    <h6 class="text-white mb-2">Awaiting Reply</h6>
+                    <p class="text-white-50 small mb-0">Our team will get back to you shortly.</p>
+                </div>
+            {% endif %}
+
+            <!-- Reply Form -->
+            <div class="glassmorphism-card">
+                <h5 class="text-white mb-3"><i class="fas fa-reply me-2" style="color: #00d4ff;"></i>Reply</h5>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="reply" class="form-control glassmorphism-input" rows="4" placeholder="Type your reply..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-glass">
+                        <i class="fas fa-paper-plane me-2"></i>Send Reply
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
